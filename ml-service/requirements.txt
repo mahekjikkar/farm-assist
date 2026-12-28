@@ -1,0 +1,7 @@
+# Core service: runs with the sparse retriever and no model download.
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+pydantic>=2.7,<3
+numpy>=1.26,<3
+scikit-learn>=1.4,<2
+httpx>=0.27,<1

@@ -1,0 +1,115 @@
+{"id": "q001", "question": "मला ठिबक सिंचनासाठी अनुदान मिळेल का?", "relevant": ["pdmc_micro_irrigation"]}
+{"id": "q002", "question": "स्प्रिंकलर बसवायचे आहे, सरकार किती पैसे देते?", "relevant": ["pdmc_micro_irrigation"]}
+{"id": "q003", "question": "ड्रिप लावायला सबसिडी किती टक्के मिळते?", "relevant": ["pdmc_micro_irrigation"]}
+{"id": "q004", "question": "तुषार संचासाठी अर्ज कुठे करायचा", "relevant": ["pdmc_micro_irrigation"]}
+{"id": "q005", "question": "पाणी कमी आहे, कमी पाण्यात सिंचन करण्यासाठी काही योजना आहे का?", "relevant": ["pdmc_micro_irrigation", "magel_tyala_shettale"]}
+{"id": "q006", "question": "पीक विमा कसा काढायचा?", "relevant": ["pmfby"]}
+{"id": "q007", "question": "अतिवृष्टीमुळे सोयाबीनचे नुकसान झाले तर भरपाई मिळते का?", "relevant": ["pmfby"]}
+{"id": "q008", "question": "खरीप पिकासाठी विम्याचा हप्ता किती भरावा लागतो?", "relevant": ["pmfby"]}
+{"id": "q009", "question": "गारपिटीने कांदा गेला, काय करू?", "relevant": ["pmfby"]}
+{"id": "q010", "question": "१ रुपयात पीक विमा अजून चालू आहे का?", "relevant": ["pmfby"]}
+{"id": "q011", "question": "मी भाड्याने शेती करतो, मला पीक विमा मिळेल का?", "relevant": ["pmfby"]}
+{"id": "q012", "question": "दुष्काळ पडला तर पिकाला संरक्षण कोणत्या योजनेत आहे?", "relevant": ["pmfby"]}
+{"id": "q013", "question": "crop insurance premium for rabi wheat", "relevant": ["pmfby"]}
+{"id": "q014", "question": "वर्षाला ६००० रुपये कोणत्या योजनेत मिळतात?", "relevant": ["pm_kisan", "namo_shetkari"]}
+{"id": "q015", "question": "पीएम किसानचा हप्ता आला नाही, ई-केवायसी करावी लागते का?", "relevant": ["pm_kisan"]}
+{"id": "q016", "question": "किसान सन्मान निधीसाठी नोंदणी कशी करायची", "relevant": ["pm_kisan"]}
+{"id": "q017", "question": "सरकारी नोकरी असेल तर पीएम किसान मिळते का?", "relevant": ["pm_kisan"]}
+{"id": "q018", "question": "PM Kisan 2000 rupees installment", "relevant": ["pm_kisan", "namo_shetkari"]}
+{"id": "q019", "question": "नमो शेतकरी योजनेचे पैसे कधी येतात?", "relevant": ["namo_shetkari"]}
+{"id": "q020", "question": "राज्य सरकारकडून शेतकऱ्यांना वर्षाला किती रक्कम मिळते?", "relevant": ["namo_shetkari"]}
+{"id": "q021", "question": "केंद्र आणि राज्य मिळून १२००० रुपये मिळतात का?", "relevant": ["namo_shetkari", "pm_kisan"]}
+{"id": "q022", "question": "नमो शेतकरीसाठी वेगळा अर्ज करावा लागतो का?", "relevant": ["namo_shetkari"]}
+{"id": "q023", "question": "पीक कर्ज कमी व्याजात कुठे मिळते?", "relevant": ["kcc_miss"]}
+{"id": "q024", "question": "किसान क्रेडिट कार्ड कसे काढायचे?", "relevant": ["kcc_miss"]}
+{"id": "q025", "question": "शेतीसाठी बँकेतून कर्ज घ्यायचे आहे, तारण द्यावे लागेल का?", "relevant": ["kcc_miss"]}
+{"id": "q026", "question": "वेळेवर कर्ज फेडले तर व्याजात सूट मिळते का?", "relevant": ["kcc_miss"]}
+{"id": "q027", "question": "गाई म्हशींसाठी कर्ज मिळेल का किसान कार्डवर?", "relevant": ["kcc_miss"]}
+{"id": "q028", "question": "KCC loan interest rate 4 percent", "relevant": ["kcc_miss"]}
+{"id": "q029", "question": "मासेमारी व्यवसायासाठी स्वस्त कर्ज", "relevant": ["kcc_miss"]}
+{"id": "q030", "question": "शेतकऱ्यांना म्हातारपणी पेन्शन मिळते का?", "relevant": ["pm_kmy"]}
+{"id": "q031", "question": "६० वर्षांनंतर दरमहा ३००० रुपये कोणत्या योजनेत?", "relevant": ["pm_kmy"]}
+{"id": "q032", "question": "किसान मानधन योजनेत दर महिन्याला किती पैसे भरावे लागतात?", "relevant": ["pm_kmy"]}
+{"id": "q033", "question": "मी ३५ वर्षांचा आहे, निवृत्तीवेतन योजनेत सामील होऊ शकतो का?", "relevant": ["pm_kmy"]}
+{"id": "q034", "question": "farmer pension scheme age limit", "relevant": ["pm_kmy"]}
+{"id": "q035", "question": "माती परीक्षण कुठे करायचे?", "relevant": ["soil_health_card"]}
+{"id": "q036", "question": "जमिनीत कोणते खत किती टाकायचे हे कसे कळेल?", "relevant": ["soil_health_card"]}
+{"id": "q037", "question": "मृदा आरोग्य पत्रिका कशी मिळवायची", "relevant": ["soil_health_card"]}
+{"id": "q038", "question": "माझ्या शेताची सुपीकता तपासायची आहे", "relevant": ["soil_health_card"]}
+{"id": "q039", "question": "soil testing free card", "relevant": ["soil_health_card"]}
+{"id": "q040", "question": "गोदाम बांधण्यासाठी कर्जावर व्याज सवलत", "relevant": ["aif"]}
+{"id": "q041", "question": "कोल्ड स्टोरेज उभारायचे आहे, सरकारी मदत आहे का?", "relevant": ["aif"]}
+{"id": "q042", "question": "शेतकरी उत्पादक कंपनीला प्रक्रिया उद्योगासाठी कर्ज", "relevant": ["aif"]}
+{"id": "q043", "question": "शीतगृहासाठी २ कोटी पर्यंत कर्ज योजना", "relevant": ["aif"]}
+{"id": "q044", "question": "warehouse loan interest subvention for FPO", "relevant": ["aif"]}
+{"id": "q045", "question": "ट्रॅक्टर घ्यायचा आहे, अनुदान मिळेल का?", "relevant": ["farm_mechanisation"]}
+{"id": "q046", "question": "पॉवर टिलरवर सबसिडी किती आहे?", "relevant": ["farm_mechanisation"]}
+{"id": "q047", "question": "रोटाव्हेटर खरेदीसाठी मदत", "relevant": ["farm_mechanisation"]}
+{"id": "q048", "question": "शेतीची यंत्रे घेण्यासाठी महाडीबीटीवर अर्ज", "relevant": ["farm_mechanisation"]}
+{"id": "q049", "question": "महिला शेतकऱ्याला ट्रॅक्टरवर ५० टक्के अनुदान मिळते का?", "relevant": ["farm_mechanisation"]}
+{"id": "q050", "question": "tractor subsidy maharashtra", "relevant": ["farm_mechanisation"]}
+{"id": "q051", "question": "शेतात काम करताना साप चावून मृत्यू झाला तर कुटुंबाला मदत मिळते का?", "relevant": ["gopinath_munde_accident"]}
+{"id": "q052", "question": "शेतकरी अपघात विमा योजना", "relevant": ["gopinath_munde_accident"]}
+{"id": "q053", "question": "वडिलांचा अपघातात मृत्यू झाला, २ लाख रुपये कसे मिळतील?", "relevant": ["gopinath_munde_accident"]}
+{"id": "q054", "question": "वीज पडून शेतकरी मेला तर भरपाई", "relevant": ["gopinath_munde_accident"]}
+{"id": "q055", "question": "अपघातात हात गेला, काही सरकारी मदत आहे का?", "relevant": ["gopinath_munde_accident"]}
+{"id": "q056", "question": "भूमिहीन शेतमजुराचा अपघाती मृत्यू, वारसाला अनुदान", "relevant": ["gopinath_munde_accident"]}
+{"id": "q057", "question": "सोलर पंप कसा मिळेल?", "relevant": ["magel_tyala_saur_pump"]}
+{"id": "q058", "question": "माझ्याकडे ३ एकर जमीन आहे, सौर पंप मिळेल का?", "relevant": ["magel_tyala_saur_pump"]}
+{"id": "q059", "question": "विहिरीवर वीज कनेक्शन नाही, पंप चालवायला काय करू?", "relevant": ["magel_tyala_saur_pump"]}
+{"id": "q060", "question": "मागेल त्याला सौर पंपसाठी किती पैसे भरावे लागतात?", "relevant": ["magel_tyala_saur_pump"]}
+{"id": "q061", "question": "अनुसूचित जातीच्या शेतकऱ्याला सोलर पंप ५ टक्क्यात मिळतो का?", "relevant": ["magel_tyala_saur_pump"]}
+{"id": "q062", "question": "दिवसा शेतीला वीज मिळावी म्हणून कोणती योजना?", "relevant": ["magel_tyala_saur_pump"]}
+{"id": "q063", "question": "solar pump 7.5 hp maharashtra apply", "relevant": ["magel_tyala_saur_pump"]}
+{"id": "q064", "question": "शेती पंपाचे वीज बिल माफ आहे का?", "relevant": ["baliraja_free_power"]}
+{"id": "q065", "question": "बळीराजा मोफत वीज योजनेत कोणाला लाभ मिळतो?", "relevant": ["baliraja_free_power"]}
+{"id": "q066", "question": "माझा पंप १० एचपीचा आहे, मोफत वीज मिळेल का?", "relevant": ["baliraja_free_power"]}
+{"id": "q067", "question": "कृषी पंपाचे थकीत बिल भरावे लागेल का?", "relevant": ["baliraja_free_power"]}
+{"id": "q068", "question": "free electricity for farm pump", "relevant": ["baliraja_free_power"]}
+{"id": "q069", "question": "शेततळे खोदण्यासाठी अनुदान किती मिळते?", "relevant": ["magel_tyala_shettale"]}
+{"id": "q070", "question": "पावसाचे पाणी साठवायला तळे करायचे आहे", "relevant": ["magel_tyala_shettale"]}
+{"id": "q071", "question": "कोकणात अर्धा एकर जमीन आहे, शेततळे मिळेल का?", "relevant": ["magel_tyala_shettale"]}
+{"id": "q072", "question": "मागेल त्याला शेततळे योजना अजून सुरू आहे का?", "relevant": ["magel_tyala_shettale"]}
+{"id": "q073", "question": "farm pond subsidy 75000", "relevant": ["magel_tyala_shettale"]}
+{"id": "q074", "question": "विहीर बांधण्यासाठी अनुदान", "relevant": ["ambedkar_krushi_swavalamban", "birsa_munda_krishi_kranti"]}
+{"id": "q075", "question": "अनुसूचित जातीच्या शेतकऱ्याला नवीन विहिरीसाठी किती पैसे मिळतात?", "relevant": ["ambedkar_krushi_swavalamban"]}
+{"id": "q076", "question": "नवबौद्ध शेतकऱ्यांसाठी कृषी योजना", "relevant": ["ambedkar_krushi_swavalamban"]}
+{"id": "q077", "question": "जुनी विहीर दुरुस्त करायला मदत मिळेल का? मी अनुसूचित जातीचा आहे", "relevant": ["ambedkar_krushi_swavalamban"]}
+{"id": "q078", "question": "डॉ. बाबासाहेब आंबेडकर कृषी स्वावलंबन योजनेसाठी उत्पन्न मर्यादा किती?", "relevant": ["ambedkar_krushi_swavalamban"]}
+{"id": "q079", "question": "आदिवासी शेतकऱ्यांना विहिरीसाठी अनुदान", "relevant": ["birsa_munda_krishi_kranti"]}
+{"id": "q080", "question": "अनुसूचित जमातीच्या शेतकऱ्याला बोअरिंगसाठी मदत", "relevant": ["birsa_munda_krishi_kranti"]}
+{"id": "q081", "question": "बिरसा मुंडा योजनेत शेततळ्याला प्लास्टिक अस्तर मिळते का?", "relevant": ["birsa_munda_krishi_kranti"]}
+{"id": "q082", "question": "ST farmer new well subsidy", "relevant": ["birsa_munda_krishi_kranti"]}
+{"id": "q083", "question": "आंब्याची बाग लावायला अनुदान", "relevant": ["fundkar_falbag"]}
+{"id": "q084", "question": "डाळिंब लागवडीसाठी सरकारी मदत आहे का?", "relevant": ["fundkar_falbag"]}
+{"id": "q085", "question": "फळझाडे लावण्यासाठी तीन वर्षांत पैसे मिळतात का?", "relevant": ["fundkar_falbag"]}
+{"id": "q086", "question": "काजू लागवड कोकणात १० हेक्टरपर्यंत", "relevant": ["fundkar_falbag"]}
+{"id": "q087", "question": "पेरू आणि संत्र्याच्या बागेसाठी योजना", "relevant": ["fundkar_falbag"]}
+{"id": "q088", "question": "fruit orchard plantation subsidy", "relevant": ["fundkar_falbag"]}
+{"id": "q089", "question": "माझ्याकडे २ हेक्टर जमीन आहे, मला कोणत्या योजनांमध्ये दरवर्षी पैसे मिळतील?", "relevant": ["pm_kisan", "namo_shetkari"]}
+{"id": "q090", "question": "शेतमालाचे नुकसान होऊ नये म्हणून साठवणुकीसाठी मदत", "relevant": ["aif"]}
+{"id": "q091", "question": "बोअरवेलसाठी पंप संच अनुदान, आदिवासी", "relevant": ["birsa_munda_krishi_kranti"]}
+{"id": "q092", "question": "महाडीबीटीवर ठिबकचा अर्ज केला, पैसे कधी येतील?", "relevant": ["pdmc_micro_irrigation"]}
+{"id": "q093", "question": "शेतात पाण्याचा स्रोत नाही, काय करता येईल?", "relevant": ["magel_tyala_shettale"]}
+{"id": "q094", "question": "पूर आल्याने पीक वाहून गेले, विमा दावा कसा करायचा", "relevant": ["pmfby"]}
+{"id": "q095", "question": "शेतकरी कुटुंबातील १५ वर्षांच्या मुलाचा अपघात झाला तर योजना लागू होते का?", "relevant": ["gopinath_munde_accident"]}
+{"id": "q096", "question": "आजचे हवामान कसे आहे?", "relevant": []}
+{"id": "q097", "question": "क्रिकेट सामना कधी आहे?", "relevant": []}
+{"id": "q098", "question": "कांद्याचा आजचा बाजारभाव किती आहे?", "relevant": []}
+{"id": "q099", "question": "मोबाईल रिचार्ज कसा करायचा?", "relevant": []}
+{"id": "q100", "question": "रेशन कार्डवर नाव कसे टाकायचे?", "relevant": []}
+{"id": "q101", "question": "घरकुल योजनेसाठी अर्ज कसा करायचा?", "relevant": []}
+{"id": "q102", "question": "मुलीच्या लग्नासाठी कर्ज हवे आहे", "relevant": []}
+{"id": "q103", "question": "पासपोर्ट कसा काढायचा?", "relevant": []}
+{"id": "q104", "question": "सोन्याचा भाव आज काय आहे", "relevant": []}
+{"id": "q105", "question": "चांगला चित्रपट सुचवा", "relevant": []}
+{"id": "q106", "question": "दहावीचा निकाल कधी लागणार?", "relevant": []}
+{"id": "q107", "question": "डोकेदुखीवर औषध कोणते?", "relevant": []}
+{"id": "q108", "question": "मुंबई ते पुणे बस वेळापत्रक", "relevant": []}
+{"id": "q109", "question": "what is the capital of france", "relevant": []}
+{"id": "q110", "question": "सोयाबीनवर कोणता रोग पडतो?", "relevant": []}
+{"id": "q111", "question": "गाईचे दूध वाढवण्यासाठी काय खायला द्यावे?", "relevant": []}
+{"id": "q112", "question": "लाडकी बहीण योजनेचे पैसे कधी येणार?", "relevant": []}
+{"id": "q113", "question": "आधार कार्डवरचा पत्ता कसा बदलायचा?", "relevant": []}
+{"id": "q114", "question": "गावातील रस्ता खराब आहे, तक्रार कुठे करायची?", "relevant": []}
+{"id": "q115", "question": "नमस्कार, कसे आहात?", "relevant": []}
