@@ -1,0 +1,48 @@
+# One command runs the whole system:  docker compose up --build
+# Then open http://localhost:5000
+services:
+  mongo:
+    image: mongo:7
+    volumes: [mongo-data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      retries: 10
+
+  ml:
+    build:
+      context: ./ml-service
+      args:
+        INSTALL_DENSE: "${INSTALL_DENSE:-true}"
+    env_file: [./ml-service/.env]
+    volumes: [model-cache:/models]   # BGE-M3 is downloaded once and kept here
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      retries: 40                    # the first start downloads the model
+
+  seed:
+    build: ./backend
+    command: ["node", "scripts/seed-schemes.js"]
+    environment:
+      MONGO_URI: mongodb://mongo:27017/farm-assist
+      SCHEMES_PATH: /data/schemes.json
+    volumes: [./ml-service/data:/data:ro]
+    depends_on:
+      mongo: { condition: service_healthy }
+
+  backend:
+    build: ./backend
+    env_file: [./backend/.env]
+    environment:
+      MONGO_URI: mongodb://mongo:27017/farm-assist
+      ML_SERVICE_URL: http://ml:8000
+    ports: ["5000:5000"]
+    depends_on:
+      mongo: { condition: service_healthy }
+      ml: { condition: service_healthy }
+      seed: { condition: service_completed_successfully }
+
+volumes:
+  mongo-data:
+  model-cache:

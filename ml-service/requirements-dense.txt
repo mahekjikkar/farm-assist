@@ -1,0 +1,3 @@
+# Adds BGE-M3 (dense / hybrid retrieval) and the optional re-ranker.
+-r requirements.txt
+sentence-transformers>=3.0,<7

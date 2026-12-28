@@ -1,165 +1,204 @@
 # Farm Assist 🌾
 
-**A Marathi-first assistant that helps farmers find the government agriculture schemes they qualify for.**
+**A Marathi assistant that tells a farmer in Maharashtra which government schemes they are
+eligible for, why, and how to apply, with every answer backed by official scheme text.**
 
-A farmer asks a question in Marathi, such as *"मला ठिबक सिंचनासाठी अनुदान मिळेल का?"* (can I get a subsidy for drip irrigation?). Farm Assist finds the matching scheme by meaning, not keywords, and returns its eligibility, benefits and official link. Farmers can then apply and leave feedback through the app.
+A farmer fills in a short profile (district, land, category, age...) and asks in Marathi, for
+example *"मला ठिबक सिंचनासाठी अनुदान मिळेल का?"* (can I get a subsidy for drip irrigation?).
+Farm Assist finds the matching schemes by meaning, checks eligibility with exact rules, and
+answers in simple Marathi: which schemes apply, which don't and why, the benefits, the
+documents needed and where to apply. If a deciding fact is missing, it asks one question. If
+nothing matches, it says so instead of guessing.
 
-![Python](https://img.shields.io/badge/Python-3.12-blue) ![Node](https://img.shields.io/badge/Node.js-20.x-green) ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-brightgreen) ![Llama](https://img.shields.io/badge/LLM-Llama%203.2%201B-orange) ![FAISS](https://img.shields.io/badge/Vector%20search-FAISS-purple)
+![Python](https://img.shields.io/badge/Python-3.11-blue) ![FastAPI](https://img.shields.io/badge/FastAPI-ML%20service-009688) ![Node](https://img.shields.io/badge/Node.js-20-green) ![MongoDB](https://img.shields.io/badge/MongoDB-7-brightgreen) ![BGE-M3](https://img.shields.io/badge/Embeddings-BGE--M3-orange)
 
 ---
 
-## Why
+## What's inside
 
-India runs dozens of farmer schemes (PM-KISAN, crop insurance, Kisan Credit Card and more), but the information is spread across portals, written in official language, and mostly in English or Hindi. Keyword search fails when a farmer uses different words, dialect or another language from the scheme text. Farm Assist uses multilingual semantic search so Marathi questions find the right scheme.
-
-## Highlights
-
-- **Semantic search over 75 schemes:** each scheme's description, eligibility, benefits and FAQs are embedded with **BGE-M3** (multilingual, 1024-d, normalised) and stored in a **FAISS** inner-product index, which gives exact cosine-similarity search.
-- **Marathi fine-tuned LLM:** **Llama 3.2 1B** fine-tuned on **969 Marathi Q&A pairs** with **QLoRA** (4-bit base + LoRA, r = 16) using **Unsloth** and TRL's `SFTTrainer`, with response-only loss masking. Only **0.9%** of parameters (11.3M of 1.25B) are trained, on a single free **T4** GPU in about a minute.
-- **Full backend:** Node.js/Express + MongoDB with JWT auth, scheme, application and feedback APIs. Scheme search calls the NLP service and falls back to database search if the service is unavailable.
+- **16 schemes** (9 central, 7 Maharashtra): PM-KISAN, Namo Shetkari, crop insurance, Kisan
+  Credit Card, drip and sprinkler subsidy, farmer pension, soil health card, Agriculture
+  Infrastructure Fund, farm mechanisation, Gopinath Munde accident relief, Magel Tyala solar
+  pump, Baliraja free power, Magel Tyala farm pond, Dr. Babasaheb Ambedkar Krushi Swavalamban,
+  Birsa Munda Krishi Kranti, Bhausaheb Fundkar orchard. Each has Marathi and English text,
+  eligibility rules as data, documents, the official link, sources and a verification date.
+- **Eligibility engine** in plain, tested code: *eligible*, *not eligible* (with the reason in
+  Marathi), or *unknown* (with the missing fact), including Konkan-specific land limits.
+- **Hybrid retrieval**: BGE-M3 multilingual embeddings plus character n-grams (robust to
+  Marathi word endings), fused by rank.
+- **Grounded answers**: a language model (Gemini by default) writes the Marathi answer from the
+  retrieved records only; a check rejects any answer with a scheme or number not in the source,
+  and falls back to a template built from official fields.
+- **Evaluation**: 115 labelled questions, Recall@k / MRR / refusal metrics, and a quality gate
+  in CI.
+- **Web app**: a Marathi page that works on a phone, accounts by mobile number, application
+  checklist, answer feedback, and a database search fallback if the ML service is down.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    A[Farmer app<br/>Marathi question] <--> B[Node/Express API<br/>JWT auth]
-    B <-->|POST question| C[Python NLP service<br/>BGE-M3 + FAISS]
-    B <-->|data, fallback search| D[(MongoDB<br/>users, schemes,<br/>applications, feedback)]
-    subgraph Offline [Built offline in Colab: ml/Finetuning_NLP.ipynb]
-        E[75 schemes] --> F[BGE-M3 embeddings] --> G[FAISS IndexFlatIP]
-        H[969 Marathi Q&A] --> I[Llama 3.2 1B + LoRA]
-    end
-    G --> C
+    U[Farmer<br/>web page] -->|question + profile| B[Node / Express<br/>backend]
+    B -->|POST /ask| M[Python FastAPI<br/>ML service]
+    B <--> D[(MongoDB)]
+    M --> E[Eligibility rules]
+    M --> R[Hybrid retrieval<br/>BGE-M3 + char n-grams]
+    M --> L[LLM writer<br/>+ grounding check]
+    S[schemes.json] --> M
+    S -->|seed| D
 ```
 
-**Request flow for `POST /api/schemes/search`:**
+How one question is answered:
 
-1. The backend sends `{ "question": "..." }` to the NLP service at `NLP_API`.
-2. The service embeds the question with BGE-M3, searches the FAISS index and returns the best scheme if it clears the similarity threshold.
-3. If no scheme matches, the API returns an empty list with the service's message.
-4. If the NLP service cannot be reached, the API falls back to a case-insensitive search over scheme name, description, eligibility and benefits in MongoDB.
+```mermaid
+flowchart TD
+    A[Question + profile] --> B[Add facts found in the question]
+    B --> C[Retrieve schemes]
+    C --> D{Good match?}
+    D -- no --> N[Say no match,<br/>give the helpline]
+    D -- yes --> E[Check eligibility rules]
+    E --> F{All undecided<br/>for one missing fact?}
+    F -- yes --> Q[Ask that one question]
+    F -- no --> G[LLM writes the answer<br/>from the records only]
+    G --> H{Schemes and numbers<br/>all in the sources?}
+    H -- yes --> R[Answer + scheme cards<br/>+ sources]
+    H -- no --> T[Template answer<br/>from official fields]
+```
 
-## How it works
+Every design choice and its reason is in **[docs/DESIGN.md](docs/DESIGN.md)**.
 
-### 1. Retrieval (BGE-M3 + FAISS)
+## Results
 
-| Step | Detail |
-| --- | --- |
-| Data | 75 schemes with name, link, eligibility, benefits, description, FAQs |
-| Text per scheme | All fields joined and whitespace-cleaned into one document |
-| Embedding model | [`BAAI/bge-m3`](https://huggingface.co/BAAI/bge-m3) via `sentence-transformers` |
-| Vectors | 1024 dimensions, `normalize_embeddings=True` |
-| Index | `faiss.IndexFlatIP`: inner product on unit vectors equals cosine similarity |
-| Outputs | `schemes_index.faiss` and `scheme_metadata.csv` (row id → scheme name) |
+Measured with `python -m scripts.evaluate --retriever sparse --sweep` on 95 in-domain and 20
+off-topic questions:
 
-Exact (flat) search is used because the corpus is small: 75 comparisons take well under a millisecond.
+| Retriever | Recall@1 | Recall@3 | MRR | Off-topic refused | Real questions refused |
+|---|---|---|---|---|---|
+| Character n-grams (baseline) | 0.863 | 0.968 | 0.917 | 75% | 3.2% |
+| Hybrid with BGE-M3 | run the command with `--retriever hybrid` | | | | |
 
-### 2. Fine-tuning (Llama 3.2 1B, QLoRA, Unsloth)
+The test questions were written alongside the data, so these numbers are optimistic; real
+farmer questions from the query log should be added over time.
 
-| Setting | Value |
-| --- | --- |
-| Base model | `unsloth/Llama-3.2-1B-bnb-4bit` |
-| Data | 969 Marathi question → answer pairs, Llama 3.1 chat template |
-| LoRA | r = 16, alpha = 16, dropout 0, on `q, k, v, o, gate, up, down` projections |
-| Trainable parameters | 11,272,192 / 1,247,086,592 (0.90%) |
-| Loss | Cross-entropy on assistant tokens only (`train_on_responses_only`) |
-| Optimiser | AdamW 8-bit, lr 2e-4, linear schedule, 5 warmup steps, weight decay 0.01 |
-| Batch | 2 per device × 4 gradient accumulation = 8 |
-| Run | 60 steps on 1 × Tesla T4, about 68 s, final training loss 1.66 |
-| Output | LoRA adapter saved to `finetuned-llama3.2-marathi-farmer/` |
+## Quick start
 
-### 3. Backend (Node.js, Express, MongoDB)
+### With Docker (everything in one command)
 
-| Method | Endpoint | Auth | Description |
-| --- | --- | --- | --- |
-| POST | `/api/auth/register` | – | Create a farmer account (bcrypt-hashed password) and return a JWT |
-| POST | `/api/auth/login` | – | Log in and return a JWT |
-| GET | `/api/schemes` | – | List schemes |
-| GET | `/api/schemes/:id` | – | Get one scheme |
-| POST | `/api/schemes/search` | – | Semantic search via the NLP service, with database fallback |
-| POST | `/api/applications/apply` | JWT | Apply to a scheme (duplicate applications blocked) |
-| GET | `/api/applications/my` | JWT | List the logged-in farmer's applications |
-| POST | `/api/feedback` | JWT | Rate a scheme (1–5) with an optional comment |
-| GET | `/api/feedback/scheme/:schemeId` | – | Feedback for a scheme |
-| POST | `/api/query` | – | Save an anonymous query with the farmer's profile |
+```bash
+git clone https://github.com/mahekjikkar/farm-assist.git
+cd farm-assist
+cp ml-service/.env.example ml-service/.env      # add GEMINI_API_KEY (free at aistudio.google.com)
+cp backend/.env.example backend/.env            # set JWT_SECRET to a long random string
+docker compose up --build
+```
 
-Protected routes expect `Authorization: Bearer <token>`.
+Open http://localhost:5000. The first start downloads BGE-M3 (about 2 GB) into a cache volume.
+For a small, fast image without BGE-M3: `INSTALL_DENSE=false docker compose up --build` and set
+`RETRIEVER=sparse` in `ml-service/.env`.
+
+### Without Docker
+
+```bash
+# 1. ML service
+cd ml-service
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dense.txt     # or requirements.txt for the no-download baseline
+cp .env.example .env                      # add GEMINI_API_KEY; RETRIEVER=sparse to skip BGE-M3
+uvicorn app.main:app --port 8000          # API docs at http://localhost:8000/docs
+
+# 2. Backend (needs MongoDB running locally)
+cd ../backend
+npm install
+cp .env.example .env                      # set JWT_SECRET
+npm run seed                              # load the schemes into MongoDB
+npm start                                 # http://localhost:5000
+```
+
+Without an API key, everything still works: answers use the template instead of the LLM.
+
+## Tests and evaluation
+
+```bash
+cd ml-service && pip install -r requirements-dev.txt && python -m pytest      # 74 tests
+python -m scripts.evaluate --retriever hybrid --sweep                          # retrieval quality
+cd ../backend && npm test                                                      # 12 tests
+```
+
+CI (GitHub Actions) runs all tests and fails if Recall@3 drops below 0.90.
+
+## API
+
+**ML service** (`ml-service`, port 8000)
+
+| Method | Path | Purpose |
+|---|---|---|
+| POST | `/ask` | `{question, profile}` → outcome (`answer`, `follow_up`, `no_match`, `none_eligible`), Marathi message, scheme cards with eligibility |
+| POST | `/eligibility` | `{profile}` → eligibility for every scheme, no question needed |
+| GET | `/schemes`, `/schemes/{id}` | Scheme data |
+| GET | `/health` | Retriever, model, threshold, data version |
+
+**Backend** (`backend`, port 5000)
+
+| Method | Path | Auth | Purpose |
+|---|---|---|---|
+| POST | `/api/ask` | optional | Ask a question; uses the saved profile when logged in |
+| POST | `/api/auth/register`, `/api/auth/login` | – | Account by mobile number; returns a JWT |
+| GET / PUT | `/api/auth/me`, `/api/auth/me/profile` | JWT | Read or update the farmer profile |
+| GET | `/api/schemes`, `/api/schemes/:schemeId` | – | Scheme list and details |
+| GET | `/api/schemes/eligible` | JWT | Every scheme checked against the saved profile |
+| GET / PUT | `/api/applications` | JWT | The farmer's application checklist |
+| POST | `/api/feedback` | optional | "Was this answer helpful?" |
 
 ## Project structure
 
 ```
 farm-assist/
-├── index.js                 # Express app, middleware, route mounting, MongoDB connection
-├── models/                  # Mongoose schemas: User, Scheme, Application, Feedback, UserQuery
-├── routes/                  # auth, schemes (incl. search), applications, feedback, query
-├── utils/authMiddleware.js  # JWT verification
-├── ml/Finetuning_NLP.ipynb  # LoRA fine-tuning, evaluation, BGE-M3 + FAISS index build
-├── .env.example
-└── package.json
+├── ml-service/                Python: eligibility, retrieval, grounded answers
+│   ├── app/
+│   │   ├── schemes.py         data model and validation
+│   │   ├── eligibility.py     rules engine (eligible / not eligible / unknown)
+│   │   ├── profile.py         farmer profile, unit conversion, facts from the question
+│   │   ├── chunking.py        each scheme → 4 focused chunks
+│   │   ├── retrieval.py       sparse, dense (BGE-M3), hybrid (RRF), optional re-ranker
+│   │   ├── answer.py          prompt, grounding check, template fallback
+│   │   ├── llm.py             Gemini and OpenAI-compatible clients
+│   │   ├── pipeline.py        the per-question decision flow
+│   │   └── main.py            FastAPI endpoints
+│   ├── data/schemes.json      16 schemes with rules and sources
+│   ├── eval/questions.jsonl   115 labelled test questions
+│   ├── scripts/evaluate.py    Recall@k, MRR, refusal, threshold sweep
+│   └── tests/
+├── backend/                   Node/Express: accounts, profile, applications, feedback, web page
+│   ├── src/                   app, routes, models, middleware, ML client
+│   ├── public/                Marathi web page
+│   ├── scripts/seed-schemes.js
+│   └── tests/
+├── docs/DESIGN.md             design decisions and reasons
+├── experiments/               the first version's Llama fine-tuning notebook
+├── docker-compose.yml
+└── .github/workflows/ci.yml
 ```
 
-## Getting started
+## Data and limitations
 
-### Backend
-
-Requires Node.js 20 and a MongoDB instance (local or Atlas).
-
-```bash
-git clone https://github.com/mahekjikkar/farm-assist.git
-cd farm-assist
-npm install
-cp .env.example .env
-npm run dev        # or: npm start
-```
-
-| Variable | Description |
-| --- | --- |
-| `MONGO_URI` | MongoDB connection string |
-| `JWT_SECRET` | Secret used to sign JWTs |
-| `NLP_API` | URL of the NLP search endpoint (optional; without it, search uses the database) |
-| `PORT` | Server port (default 5000) |
-
-### ML notebook
-
-Open `ml/Finetuning_NLP.ipynb` in Google Colab with a T4 GPU runtime and upload:
-
-- `QUESTION_ANSWER.csv`: the Marathi Q&A pairs for fine-tuning
-- `data.csv.xlsx`: the 75 schemes for the retrieval index
-
-Run the cells in order. The notebook writes the LoRA adapter, `schemes_index.faiss` and `scheme_metadata.csv`.
-
-### NLP service contract
-
-The backend expects `NLP_API` to accept `POST { "question": string }` and return:
-
-```json
-{
-  "found": true,
-  "scheme_name": "...",
-  "link": "...",
-  "eligibility": "...",
-  "benefits": "...",
-  "description": "...",
-  "formatted_answer": "..."
-}
-```
-
-## Evaluation and limitations
-
-- The notebook's BLEU/ROUGE check ran on 50 training rows, so it is a sanity check, not a held-out score. The default ROUGE tokenizer also drops Devanagari, so those numbers understate Marathi quality.
-- The fine-tuning run is short (60 steps, about half an epoch) and demonstrates the pipeline rather than a fully tuned model.
-- A 1B model can produce fluent but incorrect facts, so scheme details should come from retrieval rather than the model's memory.
+- Scheme details were compiled on 28 December 2026 from official portals (PM-KISAN, PIB, RBI,
+  myScheme, MSEDCL, MahaDBT, Zilla Parishad pages) and are listed per scheme. Schemes change:
+  check `verified_on` and the sources before relying on an amount.
+- The Marathi text needs review by a native speaker before real use.
+- This is guidance, not an official decision: the final word is with the scheme's department.
+  Kisan Call Centre: 1800-180-1551.
 
 ## Roadmap
 
-- [ ] Held-out evaluation: Recall@k / MRR for retrieval; chrF or BERTScore plus human review for generation
-- [ ] Retrieval-augmented answers: pass the retrieved scheme text to the fine-tuned model
-- [ ] Chunk schemes by field and FAQ; hybrid dense + sparse search with a re-ranker
-- [ ] Filter schemes by farmer profile (land size, crops, gender)
-- [ ] Start from Llama 3.2 1B Instruct and train for more epochs with a validation split
-- [ ] Use MongoDB `$text` search for the fallback, add JWT expiry, input validation and tests
+- [ ] Measure hybrid retrieval with BGE-M3 and tune its threshold
+- [ ] Native-speaker review of all Marathi text
+- [ ] Add real farmer questions from the query log to the test set
+- [ ] Fine-tune BGE-M3 on Marathi question → scheme pairs if real-question recall is low
+- [ ] Voice input (Indic speech-to-text) and WhatsApp delivery
+- [ ] More schemes, with a reminder when a scheme's data is over 6 months old
 
 ## Tech stack
 
-**ML:** Python, PyTorch, Hugging Face Transformers, PEFT, TRL, Unsloth, bitsandbytes, sentence-transformers, FAISS
-**Backend:** Node.js, Express, MongoDB, Mongoose, JWT, bcrypt
+**ML service:** Python, FastAPI, Pydantic, scikit-learn, sentence-transformers (BGE-M3), NumPy, httpx, Gemini API
+**Backend:** Node.js, Express, MongoDB, Mongoose, zod, JWT, bcrypt
+**Ops:** Docker Compose, GitHub Actions
