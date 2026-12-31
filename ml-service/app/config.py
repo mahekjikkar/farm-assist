@@ -56,7 +56,7 @@ class Settings:
 # not be measured where this was built (no model download). Run the sweep with
 # BGE-M3 and set MATCH_THRESHOLD to the value it reports. MATCH_THRESHOLD
 # overrides all of these.
-DEFAULT_THRESHOLDS = {"sparse": 0.13, "dense": 0.45, "hybrid": 0.45}
+DEFAULT_THRESHOLDS = {"sparse": 0.13, "dense": 0.52, "hybrid": 0.50}
 
 
 def effective_threshold(settings: Settings, retriever_name: str) -> float:

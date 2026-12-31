@@ -20,10 +20,10 @@ from pathlib import Path
 import numpy as np
 
 from app.chunking import Chunk, all_chunks
-from app.config import Settings
+from app.config import DEFAULT_THRESHOLDS, Settings
 from app.retrieval import DenseRetriever, HybridRetriever, SparseRetriever, to_scheme_hits
 from app.schemes import load_schemes
-from scripts.evaluate import ROOT, best_threshold, cross_validated_refusal, load_questions
+from scripts.evaluate import ROOT, best_threshold, cross_validated_refusal, load_questions, refusal_rates
 
 
 def v1_regex_ranker(store):
@@ -53,7 +53,7 @@ def retriever_ranker(retriever, k: int):
     return rank
 
 
-def measure(rank, questions: list[dict], thresholded: bool) -> dict:
+def measure(rank, questions: list[dict], thresholded: bool, shipped: float | None = None) -> dict:
     rows = []
     for q in questions:
         ids, confidence = rank(q["question"])
@@ -69,6 +69,10 @@ def measure(rank, questions: list[dict], thresholded: bool) -> dict:
         refused, false_refused = cross_validated_refusal(rows)
         out |= {"best_threshold": best_threshold(rows), "cv_off_topic_refusal": refused,
                 "cv_false_refusal": false_refused}
+    if shipped is not None:  # what users get: the threshold in app/config.py
+        refused, false_refused = refusal_rates(rows, shipped)
+        out |= {"shipped_threshold": shipped, "off_topic_refused": round(refused, 3),
+                "real_refused": round(false_refused, 3)}
     return out
 
 
@@ -86,7 +90,7 @@ def main() -> None:
     sparse = SparseRetriever(chunks)
 
     results = {"v1_regex": measure(v1_regex_ranker(store), questions, False),
-               "v2_sparse": measure(retriever_ranker(sparse, k), questions, True)}
+               "v2_sparse": measure(retriever_ranker(sparse, k), questions, True, DEFAULT_THRESHOLDS["sparse"])}
     if not args.no_dense:
         dense = DenseRetriever(chunks, settings.dense_model)
         whole = DenseRetriever.__new__(DenseRetriever)  # same loaded model, v1-style documents
@@ -94,8 +98,9 @@ def main() -> None:
         whole.matrix = dense.model.encode([c.text for c in whole.chunks], normalize_embeddings=True,
                                           convert_to_numpy=True, show_progress_bar=False)
         results["v1_dense"] = measure(retriever_ranker(whole, k), questions, True)
-        results["v2_dense"] = measure(retriever_ranker(dense, k), questions, True)
-        results["v2_hybrid"] = measure(retriever_ranker(HybridRetriever(sparse, dense), k), questions, True)
+        results["v2_dense"] = measure(retriever_ranker(dense, k), questions, True, DEFAULT_THRESHOLDS["dense"])
+        results["v2_hybrid"] = measure(retriever_ranker(HybridRetriever(sparse, dense), k), questions, True,
+                                       DEFAULT_THRESHOLDS["hybrid"])
 
     report = {"data_version": store.version, "schemes": len(store),
               "questions": sum(bool(q["relevant"]) for q in questions),
