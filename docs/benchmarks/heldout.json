@@ -1,0 +1,55 @@
+{
+  "data_version": "2026-12-31",
+  "schemes": 16,
+  "questions": 24,
+  "off_topic": 6,
+  "measured_by": "GitHub Actions run 52914626492",
+  "results": {
+    "v1_regex": {
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "mrr": 0.0
+    },
+    "v2_sparse": {
+      "recall_at_1": 0.542,
+      "recall_at_3": 0.792,
+      "mrr": 0.684,
+      "best_threshold": 0.1257,
+      "cv_off_topic_refusal": 0.5,
+      "cv_false_refusal": 0.25,
+      "shipped_threshold": 0.13,
+      "off_topic_refused": 0.833,
+      "real_refused": 0.25
+    },
+    "v1_dense": {
+      "recall_at_1": 0.708,
+      "recall_at_3": 0.875,
+      "mrr": 0.821,
+      "best_threshold": 0.4741,
+      "cv_off_topic_refusal": 0.667,
+      "cv_false_refusal": 0.125
+    },
+    "v2_dense": {
+      "recall_at_1": 0.75,
+      "recall_at_3": 0.917,
+      "mrr": 0.85,
+      "best_threshold": 0.4644,
+      "cv_off_topic_refusal": 0.667,
+      "cv_false_refusal": 0.167,
+      "shipped_threshold": 0.52,
+      "off_topic_refused": 1.0,
+      "real_refused": 0.25
+    },
+    "v2_hybrid": {
+      "recall_at_1": 0.708,
+      "recall_at_3": 0.875,
+      "mrr": 0.812,
+      "best_threshold": 0.4582,
+      "cv_off_topic_refusal": 0.667,
+      "cv_false_refusal": 0.167,
+      "shipped_threshold": 0.5,
+      "off_topic_refused": 1.0,
+      "real_refused": 0.208
+    }
+  }
+}

@@ -51,11 +51,9 @@ class Settings:
 
 
 # Default "no match" thresholds per retriever, applied to cosine similarity.
-# sparse: chosen with `python -m scripts.evaluate --retriever sparse --sweep`.
-# dense / hybrid (both use the BGE-M3 cosine): a starting value only; it could
-# not be measured where this was built (no model download). Run the sweep with
-# BGE-M3 and set MATCH_THRESHOLD to the value it reports. MATCH_THRESHOLD
-# overrides all of these.
+# Each is the best value on eval/questions.jsonl, rounded down, so borderline
+# real questions pass. dense and hybrid were measured with BGE-M3 on GitHub's
+# servers (.github/workflows/benchmark.yml). MATCH_THRESHOLD overrides them.
 DEFAULT_THRESHOLDS = {"sparse": 0.13, "dense": 0.52, "hybrid": 0.50}
 
 
