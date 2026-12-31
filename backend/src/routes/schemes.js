@@ -1,6 +1,8 @@
 const express = require('express');
 const Scheme = require('../models/Scheme');
 const { requireAuth } = require('../middleware/auth');
+const { validate } = require('../middleware/validate');
+const schemas = require('../schemas');
 
 module.exports = function schemeRoutes(config, ml) {
   const router = express.Router();
@@ -14,11 +16,21 @@ module.exports = function schemeRoutes(config, ml) {
     }
   });
 
+  // "Which schemes can I get?" for the profile sent with the request. No login
+  // and nothing stored, so any farmer can check.
+  router.post('/check', validate(schemas.eligibility), async (req, res) => {
+    try {
+      res.json(await ml.eligibility(req.body.profile || {}));
+    } catch (err) {
+      res.status(503).json({ message: 'Eligibility check is unavailable right now' });
+    }
+  });
+
   // Every scheme checked against the logged-in farmer's saved profile.
   router.get('/eligible', requireAuth(config.jwtSecret), async (req, res, next) => {
     try {
       const profile = req.user.profile?.toObject?.() || req.user.profile || {};
-      res.json({ results: await ml.eligibility(profile) });
+      res.json(await ml.eligibility(profile));
     } catch (err) {
       res.status(503).json({ message: 'Eligibility check is unavailable right now' });
     }

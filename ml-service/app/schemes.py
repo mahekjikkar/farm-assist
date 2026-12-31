@@ -16,6 +16,17 @@ from pydantic import BaseModel, Field, field_validator
 Category = Literal["general", "obc", "sc", "st", "neo_buddhist", "vjnt", "sbc", "other"]
 
 
+class Confirm(BaseModel):
+    """A range where the published rules leave doubt (sources disagree, or an
+    exemption may apply). Inside it the answer is "confirm this at the office",
+    never a flat yes or no."""
+
+    field: Literal["land_ha", "age"]
+    below: Optional[float] = None
+    above: Optional[float] = None
+    note_mr: str
+
+
 class Rules(BaseModel):
     requires_land: bool = False
     land_ha_min: Optional[float] = None
@@ -29,6 +40,7 @@ class Rules(BaseModel):
     exclude_govt_employee: bool = False
     requires_water_source: bool = False
     max_pump_hp: Optional[float] = None
+    confirm: list[Confirm] = Field(default_factory=list)
 
 
 class Source(BaseModel):

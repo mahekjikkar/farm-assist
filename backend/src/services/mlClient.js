@@ -28,7 +28,9 @@ function createMlClient({ baseUrl, timeoutMs, fetchImpl = fetch }) {
   }
 
   return {
-    ask: (question, profile) => post('/ask', { question, profile: toMlProfile(profile) }),
+    ask: (question, profile, skipFields = []) => post('/ask', {
+      question, profile: toMlProfile(profile), skip_fields: skipFields,
+    }),
     eligibility: (profile) => post('/eligibility', { profile: toMlProfile(profile) }),
   };
 }

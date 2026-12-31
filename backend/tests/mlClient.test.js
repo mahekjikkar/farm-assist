@@ -11,7 +11,7 @@ test('ask posts the question and converted profile', async () => {
   await expect(ml.ask('पीक विमा', { age: 30 })).resolves.toEqual({ outcome: 'answer' });
   const [url, options] = fetchImpl.mock.calls[0];
   expect(url).toBe('http://ml/ask');
-  expect(JSON.parse(options.body)).toEqual({ question: 'पीक विमा', profile: { age: 30 } });
+  expect(JSON.parse(options.body)).toEqual({ question: 'पीक विमा', profile: { age: 30 }, skip_fields: [] });
   expect(options.signal).toBeDefined();
 });
 

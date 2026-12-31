@@ -24,7 +24,7 @@ from typing import Protocol
 import numpy as np
 
 from .chunking import Chunk
-from .text import normalize
+from .text import expand_query, normalize
 
 log = logging.getLogger(__name__)
 
@@ -71,7 +71,7 @@ class SparseRetriever:
         self.matrix = self.vectorizer.fit_transform([normalize(c.text) for c in chunks])
 
     def scores(self, query: str) -> np.ndarray:
-        q = self.vectorizer.transform([normalize(query)])
+        q = self.vectorizer.transform([expand_query(query)])
         return (self.matrix @ q.T).toarray().ravel()  # rows are L2-normalised: this is cosine
 
     def search(self, query: str, k: int) -> list[Hit]:

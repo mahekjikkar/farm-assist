@@ -27,7 +27,7 @@ class Settings:
     schemes_path: Path = field(default_factory=lambda: Path(os.getenv("SCHEMES_PATH", ROOT / "data" / "schemes.json")))
 
     # Retrieval: "sparse" needs no model download; "dense" and "hybrid" use BGE-M3.
-    retriever: str = field(default_factory=lambda: os.getenv("RETRIEVER", "hybrid"))
+    retriever: str = field(default_factory=lambda: os.getenv("RETRIEVER", "sparse"))
     dense_model: str = field(default_factory=lambda: os.getenv("DENSE_MODEL", "BAAI/bge-m3"))
     reranker_model: str = field(default_factory=lambda: os.getenv("RERANKER_MODEL", ""))
     top_k_chunks: int = field(default_factory=lambda: _int("TOP_K_CHUNKS", 20))
@@ -35,6 +35,10 @@ class Settings:
     # Below this relevance the service answers "no matching scheme". Tuned with
     # scripts/evaluate.py on the off-topic questions; see docs/DESIGN.md.
     match_threshold: float = field(default_factory=lambda: _float("MATCH_THRESHOLD", -1.0))
+
+    # Drop extra schemes much weaker than the best match. At 0.7 the test set
+    # shows 1.3 schemes per answer instead of 1.6 and loses no correct one.
+    relative_cutoff: float = field(default_factory=lambda: _float("RELATIVE_CUTOFF", 0.7))
 
     # Answer generation
     llm_provider: str = field(default_factory=lambda: os.getenv("LLM_PROVIDER", "gemini"))
@@ -52,7 +56,7 @@ class Settings:
 # not be measured where this was built (no model download). Run the sweep with
 # BGE-M3 and set MATCH_THRESHOLD to the value it reports. MATCH_THRESHOLD
 # overrides all of these.
-DEFAULT_THRESHOLDS = {"sparse": 0.14, "dense": 0.45, "hybrid": 0.45}
+DEFAULT_THRESHOLDS = {"sparse": 0.13, "dense": 0.45, "hybrid": 0.45}
 
 
 def effective_threshold(settings: Settings, retriever_name: str) -> float:

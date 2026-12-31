@@ -27,7 +27,12 @@ const login = z.object({
 const ask = z.object({
   question: z.string().trim().min(2).max(1000),
   profile: profile.optional(),
+  // Facts the farmer answered "I don't know" to, so they are not asked again.
+  skipFields: z.array(z.enum(['land_ha', 'category', 'age', 'district', 'income_tax_payer',
+    'govt_employee', 'has_water_source', 'pump_hp'])).max(8).optional(),
 }).strict();
+
+const eligibility = z.object({ profile: profile.optional() }).strict();
 
 const application = z.object({
   schemeId: z.string().min(1).max(80),
@@ -45,4 +50,4 @@ const feedback = z.object({
   message: 'helpful or rating is required',
 });
 
-module.exports = { profile, register, login, ask, application, feedback };
+module.exports = { profile, register, login, ask, eligibility, application, feedback };

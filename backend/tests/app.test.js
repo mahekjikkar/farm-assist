@@ -35,7 +35,7 @@ describe('POST /api/ask', () => {
     expect(res.status).toBe(200);
     expect(res.body.outcome).toBe('answer');
     expect(res.body.query_log_id).toBe('a'.repeat(24));
-    expect(ml.ask).toHaveBeenCalledWith('पीक विमा', { landHa: 1 });
+    expect(ml.ask).toHaveBeenCalledWith('पीक विमा', { landHa: 1 }, undefined);
     expect(QueryLog.create).toHaveBeenCalledWith(expect.objectContaining({ outcome: 'answer', schemeIds: ['pmfby'] }));
   });
 
@@ -54,6 +54,15 @@ describe('POST /api/ask', () => {
     const res = await request(makeApp()).post('/api/ask').send({ question: 'पीक विमा', profile: { salary: 5 } });
     expect(res.status).toBe(400);
   });
+});
+
+test('eligibility check works without login and reports an outage clearly', async () => {
+  const ml = { eligibility: jest.fn().mockResolvedValue({ eligible: [], unknown: [], not_eligible: [] }) };
+  const ok = await request(makeApp(ml)).post('/api/schemes/check').send({ profile: { landHa: 1 } });
+  expect(ok.status).toBe(200);
+  ml.eligibility.mockRejectedValue(new Error('down'));
+  const down = await request(makeApp(ml)).post('/api/schemes/check').send({});
+  expect(down.status).toBe(503);
 });
 
 describe('auth', () => {

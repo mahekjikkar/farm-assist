@@ -3,106 +3,88 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>शेतकरी योजना सहाय्यक | Farm Assist</title>
+  <meta name="theme-color" content="#f6b91a">
+  <meta name="description" content="महाराष्ट्रातील शेतकऱ्यांसाठी सरकारी योजना: तुम्ही पात्र आहात का, काय मिळेल आणि अर्ज कसा करायचा.">
+  <title>शेतकरी योजना सहाय्यक</title>
+  <link rel="preload" href="fonts/mukta-devanagari-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="top">
+  <a class="skip" href="#result">उत्तराकडे जा</a>
+
+  <header class="ask-band">
     <div class="wrap">
-      <h1>शेतकरी योजना सहाय्यक</h1>
-      <p class="sub">तुमच्यासाठी कोणत्या सरकारी योजना आहेत, तुम्ही पात्र आहात का आणि अर्ज कसा करायचा, ते मराठीत विचारा.</p>
+      <p class="brand">शेतकरी योजना सहाय्यक</p>
+      <h1>शेतीसाठी कोणती मदत हवी आहे?</h1>
+      <form id="ask" novalidate>
+        <label class="sr-only" for="question">तुमचा प्रश्न</label>
+        <div class="ask-box">
+          <textarea id="question" rows="2" maxlength="1000" aria-describedby="ask-status" placeholder="उदा. विहिरीसाठी अनुदान मिळेल का?"></textarea>
+          <button type="button" id="mic" class="mic" hidden aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm6-3a6 6 0 0 1-12 0M12 18v3"/></svg>
+            <span id="mic-label">बोला</span>
+          </button>
+        </div>
+        <p id="ask-status" class="ask-status" role="status"></p>
+        <button type="submit" id="submit" class="button">योजना शोधा</button>
+      </form>
+      <div class="examples" role="group" aria-label="उदाहरण प्रश्न">
+        <button type="button">ठिबक सिंचनासाठी अनुदान मिळेल का?</button>
+        <button type="button">सौर पंप कसा मिळेल?</button>
+        <button type="button">पीक विमा कसा काढायचा?</button>
+        <button type="button">शेतकऱ्यांना पेन्शन मिळते का?</button>
+      </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="card" aria-labelledby="profile-h">
-      <h2 id="profile-h">१. तुमची माहिती</h2>
-      <p class="hint">ही माहिती पात्रता तपासण्यासाठी वापरली जाते आणि फक्त तुमच्या या ब्राउझरमध्ये साठवली जाते. माहीत नसलेली जागा रिकामी ठेवा.</p>
-      <form id="profile" class="grid">
-        <label>जिल्हा
-          <select name="district" id="district"><option value="">निवडा</option></select>
-        </label>
-        <label>जमीन
-          <span class="inline">
-            <input name="land" type="number" min="0" step="0.01" inputmode="decimal" placeholder="उदा. 3">
-            <select name="landUnit" aria-label="जमिनीचे एकक">
-              <option value="acre">एकर</option>
-              <option value="ha">हेक्टर</option>
-              <option value="guntha">गुंठे</option>
-            </select>
-          </span>
-        </label>
-        <label>प्रवर्ग
-          <select name="category">
-            <option value="">निवडा</option>
-            <option value="general">खुला</option>
-            <option value="obc">इतर मागास वर्ग (OBC)</option>
-            <option value="sc">अनुसूचित जाती (SC)</option>
-            <option value="st">अनुसूचित जमाती (ST)</option>
-            <option value="neo_buddhist">नवबौद्ध</option>
-            <option value="vjnt">विमुक्त जाती / भटक्या जमाती</option>
-            <option value="sbc">विशेष मागास प्रवर्ग</option>
-            <option value="other">इतर</option>
-          </select>
-        </label>
-        <label>वय (वर्षे)
-          <input name="age" type="number" min="0" max="120" inputmode="numeric">
-        </label>
-        <label>लिंग
-          <select name="gender">
-            <option value="">निवडा</option>
-            <option value="female">स्त्री</option>
-            <option value="male">पुरुष</option>
-            <option value="other">इतर</option>
-          </select>
-        </label>
-        <label>शेतात पाण्याचा स्रोत आहे का?
-          <select name="hasWaterSource"><option value="">माहीत नाही</option><option value="true">हो</option><option value="false">नाही</option></select>
-        </label>
-        <label>कृषी पंप (HP)
-          <input name="pumpHp" type="number" min="0" max="100" step="0.5" inputmode="decimal" placeholder="उदा. 5">
-        </label>
-        <label>तुम्ही आयकर भरता का?
-          <select name="incomeTaxPayer"><option value="">माहीत नाही</option><option value="false">नाही</option><option value="true">हो</option></select>
-        </label>
-        <label>तुम्ही किंवा कुटुंबातील कोणी सरकारी नोकरीत आहे का?
-          <select name="govtEmployee"><option value="">माहीत नाही</option><option value="false">नाही</option><option value="true">हो</option></select>
-        </label>
-      </form>
-    </section>
-
-    <section class="card" aria-labelledby="ask-h">
-      <h2 id="ask-h">२. तुमचा प्रश्न</h2>
-      <form id="ask">
-        <label for="question" class="sr-only">प्रश्न</label>
-        <textarea id="question" rows="3" maxlength="1000" placeholder="उदा. मला ठिबक सिंचनासाठी अनुदान मिळेल का?"></textarea>
-        <p id="question-error" class="error" aria-live="polite"></p>
-        <div class="examples" aria-label="उदाहरण प्रश्न">
-          <button type="button" class="chip">ठिबक सिंचनासाठी अनुदान मिळेल का?</button>
-          <button type="button" class="chip">पीक विमा कसा काढायचा?</button>
-          <button type="button" class="chip">सौर पंप कसा मिळेल?</button>
-          <button type="button" class="chip">शेतकऱ्यांना पेन्शन मिळते का?</button>
-        </div>
-        <button type="submit" id="submit" class="primary">विचारा</button>
-      </form>
-    </section>
-
-    <section id="result" class="card hidden" aria-live="polite" aria-labelledby="result-h">
-      <h2 id="result-h">उत्तर</h2>
-      <div id="message" class="message"></div>
-      <div id="cards"></div>
-      <div id="ruled-out"></div>
-      <div id="feedback" class="feedback hidden">
-        <span>हे उत्तर उपयोगी होते का?</span>
-        <button type="button" data-helpful="true">हो</button>
-        <button type="button" data-helpful="false">नाही</button>
-        <span id="feedback-thanks" class="hidden">धन्यवाद!</span>
+  <main class="wrap layout">
+    <section id="result" class="result" tabindex="-1" aria-label="उत्तर">
+      <div id="welcome" class="welcome">
+        <h2>किंवा सर्व योजना एकदम तपासा</h2>
+        <p>तुमची जमीन, प्रवर्ग आणि वय भरा. <span id="scheme-count"></span>तुम्ही कशासाठी पात्र आहात ते लगेच दिसेल.</p>
+        <ul id="all-schemes" class="all-schemes" aria-label="सर्व योजना"></ul>
       </div>
+      <div id="output" hidden></div>
     </section>
 
-    <p class="disclaimer">ही माहिती अधिकृत स्रोतांवरून संकलित केली आहे, पण योजना आणि रक्कम बदलू शकतात. अर्ज करण्यापूर्वी अधिकृत संकेतस्थळ किंवा तालुका कृषी अधिकारी कार्यालयात खात्री करा. किसान कॉल सेंटर: १८००-१८०-१५५१.</p>
+    <aside class="record">
+      <details id="profile-box">
+        <summary>
+          <span class="record-title">माझी माहिती</span>
+          <span id="profile-summary" class="record-summary">अजून भरलेली नाही</span>
+        </summary>
+        <form id="profile">
+          <div class="field"><label for="p-district">जिल्हा</label>
+            <select id="p-district" name="district"><option value="">निवडा</option></select></div>
+          <div class="field"><label for="p-land">माझ्या नावावर जमीन</label>
+            <div class="pair"><input id="p-land" name="land" type="number" min="0" step="0.01" inputmode="decimal">
+              <select name="landUnit" aria-label="जमिनीचे एकक"><option value="acre">एकर</option><option value="guntha">गुंठे</option><option value="ha">हेक्टर</option></select></div></div>
+          <div class="field"><label for="p-category">प्रवर्ग</label>
+            <select id="p-category" name="category"><option value="">निवडा</option></select></div>
+          <div class="field"><label for="p-age">वय</label>
+            <div class="pair"><input id="p-age" name="age" type="number" min="0" max="120" inputmode="numeric"><span class="unit">वर्षे</span></div></div>
+          <div class="field"><label for="p-water">विहीर, बोअर किंवा शेततळे</label>
+            <select id="p-water" name="hasWaterSource"><option value="">माहीत नाही</option><option value="true">आहे</option><option value="false">नाही</option></select></div>
+          <div class="field"><label for="p-pump">विजेचा कृषी पंप</label>
+            <div class="pair"><input id="p-pump" name="pumpHp" type="number" min="0" max="100" step="0.5" inputmode="decimal"><span class="unit">HP</span></div></div>
+          <div class="field"><label for="p-tax">आयकर भरता का?</label>
+            <select id="p-tax" name="incomeTaxPayer"><option value="">माहीत नाही</option><option value="false">नाही</option><option value="true">हो</option></select></div>
+          <div class="field"><label for="p-govt">घरात कोणी सरकारी नोकरीत आहे का?</label>
+            <select id="p-govt" name="govtEmployee"><option value="">माहीत नाही</option><option value="false">नाही</option><option value="true">हो</option></select></div>
+          <div class="record-actions">
+            <button type="submit" class="button">माझ्या योजना तपासा</button>
+            <button type="button" id="clear" class="text-button">माहिती पुसा</button>
+          </div>
+          <p class="fine">ही माहिती या फोनमध्ये राहते. पात्रता तपासताना ती सर्व्हरला पाठवली जाते, पण तिथे साठवली जात नाही.</p>
+        </form>
+      </details>
+    </aside>
   </main>
 
+  <footer class="wrap foot">
+    <p>योजना आणि रकमा बदलतात. अर्ज करण्यापूर्वी अधिकृत संकेतस्थळावर किंवा तालुका कृषी अधिकारी कार्यालयात खात्री करा.</p>
+    <p>किसान कॉल सेंटर (मोफत): <a href="tel:18001801551">१८००-१८०-१५५१</a></p>
+  </footer>
   <script src="app.js"></script>
 </body>
 </html>

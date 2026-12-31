@@ -1,0 +1,50 @@
+name: Search benchmark
+
+# Measures every search design, including BGE-M3 (2.3 GB), on GitHub's servers.
+# Runs when search code, scheme data or test questions change.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "ml-service/app/retrieval.py"
+      - "ml-service/app/chunking.py"
+      - "ml-service/app/text.py"
+      - "ml-service/data/**"
+      - "ml-service/eval/**"
+      - "ml-service/scripts/benchmark.py"
+      - ".github/workflows/benchmark.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: ml-service
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-dense.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: bge-m3-v1
+      - name: Main test set
+        run: python -m scripts.benchmark --out ../docs/benchmarks/main.json
+      - name: Held-out everyday questions
+        run: python -m scripts.benchmark --questions eval/heldout.jsonl --out ../docs/benchmarks/heldout.json
+      - name: Show the numbers on the run page
+        run: |
+          for f in main heldout; do
+            echo "::notice title=$f::$(python -c "import json,sys;print(json.dumps(json.load(open(sys.argv[1]))['results']))" ../docs/benchmarks/$f.json)"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmarks
+          path: docs/benchmarks/*.json

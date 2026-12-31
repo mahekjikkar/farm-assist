@@ -1,6 +1,6 @@
 """Measure retrieval quality on the labelled test set.
 
-    python -m scripts.evaluate                      # retriever from RETRIEVER (default hybrid)
+    python -m scripts.evaluate                      # retriever from RETRIEVER (default sparse)
     python -m scripts.evaluate --retriever sparse   # the no-download baseline
     python -m scripts.evaluate --sweep              # also choose the no-match threshold
     python -m scripts.evaluate --min-recall3 0.85   # exit 1 if quality drops (used in CI)
@@ -35,6 +35,41 @@ def load_questions(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+def refusal_rates(rows: list[dict], t: float) -> tuple[float, float]:
+    off = [r["top_score"] < t for r in rows if not r["relevant"]]
+    real = [r["top_score"] < t for r in rows if r["relevant"]]
+    return (float(np.mean(off)) if off else 0.0), (float(np.mean(real)) if real else 0.0)
+
+
+def best_threshold(rows: list[dict]) -> float:
+    """Best balance between refusing off-topic questions and keeping real ones.
+    False refusals count twice: turning a farmer away is the worse mistake."""
+    def value(t: float) -> float:
+        refused, false_refused = refusal_rates(rows, t)
+        return refused - 2 * false_refused
+    return max(sorted({round(r["top_score"], 4) for r in rows}), key=value)
+
+
+def cross_validated_refusal(rows: list[dict], folds: int = 5) -> tuple[float, float]:
+    """Refusal rates on questions the threshold was NOT chosen on. Choosing and
+    scoring a threshold on the same questions flatters it."""
+    groups = [[r for r in rows if r["relevant"]], [r for r in rows if not r["relevant"]]]
+    caught, wrong, n_off, n_real = 0.0, 0.0, 0, 0
+    for f in range(folds):
+        train = [r for g in groups for i, r in enumerate(g) if i % folds != f]
+        test = [r for g in groups for i, r in enumerate(g) if i % folds == f]
+        t = best_threshold(train)
+        for r in test:
+            refused = r["top_score"] < t
+            if r["relevant"]:
+                wrong += refused
+                n_real += 1
+            else:
+                caught += refused
+                n_off += 1
+    return round(caught / max(n_off, 1), 3), round(wrong / max(n_real, 1), 3)
+
+
 def run(retriever_kind: str, threshold: float | None, sweep: bool, questions_path: Path) -> dict:
     settings = replace(Settings(), retriever=retriever_kind)
     store = load_schemes(settings.schemes_path)
@@ -60,12 +95,7 @@ def run(retriever_kind: str, threshold: float | None, sweep: bool, questions_pat
     def at(k: int) -> float:
         return float(np.mean([r["first_rank"] is not None and r["first_rank"] <= k for r in in_domain]))
 
-    def refusal(t: float) -> tuple[float, float]:
-        refused = float(np.mean([r["top_score"] < t for r in off_topic])) if off_topic else 0.0
-        false_refused = float(np.mean([r["top_score"] < t for r in in_domain]))
-        return refused, false_refused
-
-    refused, false_refused = refusal(threshold)
+    refused, false_refused = refusal_rates(rows, threshold)
     report = {
         "retriever": retriever.name,
         "n_in_domain": len(in_domain),
@@ -81,15 +111,12 @@ def run(retriever_kind: str, threshold: float | None, sweep: bool, questions_pat
     }
 
     if sweep:
-        # Candidate thresholds: every observed top score. Pick the one that
-        # balances refusing off-topic questions against keeping real ones,
-        # weighting false refusals twice (turning a farmer away is worse than
-        # showing an unrelated scheme that is then clearly labelled).
-        candidates = sorted({round(r["top_score"], 4) for r in rows})
-        best = max(candidates, key=lambda t: refusal(t)[0] - 2 * refusal(t)[1])
-        best_refused, best_false = refusal(best)
+        best = best_threshold(rows)
+        best_refused, best_false = refusal_rates(rows, best)
+        cv_refused, cv_false = cross_validated_refusal(rows)
         report["sweep"] = {"best_threshold": best, "off_topic_refusal": round(best_refused, 3),
-                           "false_refusal": round(best_false, 3)}
+                           "false_refusal": round(best_false, 3), "cv_off_topic_refusal": cv_refused,
+                           "cv_false_refusal": cv_false}
     return report
 
 
