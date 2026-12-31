@@ -56,6 +56,7 @@ class AskResult:
     schemes: list[SchemeResult] = field(default_factory=list)
     not_eligible: list[SchemeResult] = field(default_factory=list)
     follow_up_field: str | None = None
+    question_mr: str | None = None  # the follow-up question alone, without the note
     answer: Answer | None = None
     retriever: str = ""
 
@@ -88,7 +89,10 @@ class Assistant:
             hits = self.reranker.rerank(question, hits[: self.settings.top_k_schemes * 3])
         return hits
 
-    def ask(self, question: str, profile: FarmerProfile | None = None) -> AskResult:
+    def ask(self, question: str, profile: FarmerProfile | None = None,
+            skip_fields: frozenset[str] = frozenset()) -> AskResult:
+        """skip_fields: facts the farmer said they do not know. They are never
+        asked again; the affected schemes are shown as undecided instead."""
         profile = (profile or FarmerProfile()).merged_with(extract_profile_hints(question))
         hits = self.retrieve(question)
         name = self.retriever.name
@@ -96,7 +100,8 @@ class Assistant:
         if not hits or hits[0].confidence < self.threshold:
             return AskResult("no_match", NO_MATCH_MR, profile, retriever=name)
 
-        relevant = [h for h in hits if h.confidence >= self.threshold][: self.settings.top_k_schemes]
+        cutoff = max(self.threshold, self.settings.relative_cutoff * hits[0].confidence)
+        relevant = [h for h in hits if h.confidence >= cutoff][: self.settings.top_k_schemes]
         results = [self._result(h, profile) for h in relevant]
         possible = [r for r in results if r.eligibility.status != "not_eligible"]
         ruled_out = [r for r in results if r.eligibility.status == "not_eligible"]
@@ -110,11 +115,14 @@ class Assistant:
         # about exactly that scheme, so the reason leads the reply.
         note = _ruled_out_note(ruled_out)
 
-        if all(r.eligibility.status == "unknown" for r in possible):
-            missing = pick_follow_up([r.eligibility for r in possible])
+        # Ask only when the best match itself is undecided. If it is ruled out,
+        # the question is answered; a weaker match is no reason to ask more.
+        if results[0].eligibility.status == "unknown" and all(r.eligibility.status == "unknown" for r in possible):
+            missing = pick_follow_up([r.eligibility for r in possible], skip_fields)
             if missing is not None:
                 return AskResult("follow_up", note + FIELD_QUESTIONS_MR[missing], profile, schemes=possible,
-                                 not_eligible=ruled_out, follow_up_field=missing, retriever=name)
+                                 not_eligible=ruled_out, follow_up_field=missing,
+                                 question_mr=FIELD_QUESTIONS_MR[missing], retriever=name)
 
         chosen = [self.store.get(r.scheme_id) for r in possible]
         answer = write_answer(question, chosen, [r.eligibility for r in possible], self.llm)

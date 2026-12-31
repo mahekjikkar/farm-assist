@@ -22,7 +22,7 @@ CASES = [
     ("ambedkar_krushi_swavalamban", P(land_ha=1.0, category="sc"), "eligible"),
     ("ambedkar_krushi_swavalamban", P(land_ha=1.0, category="neo_buddhist"), "eligible"),
     ("ambedkar_krushi_swavalamban", P(land_ha=1.0, category="st"), "not_eligible"),
-    ("ambedkar_krushi_swavalamban", P(land_ha=7.0, category="sc"), "not_eligible"),
+    ("ambedkar_krushi_swavalamban", P(land_ha=7.0, category="sc"), "unknown"),
     ("ambedkar_krushi_swavalamban", P(land_ha=0.1, category="sc"), "not_eligible"),
     ("birsa_munda_krishi_kranti", P(land_ha=1.0, category="st"), "eligible"),
     ("birsa_munda_krishi_kranti", P(land_ha=1.0, category="general"), "not_eligible"),
@@ -42,7 +42,7 @@ CASES = [
     ("baliraja_free_power", P(pump_hp=5), "eligible"),
     ("baliraja_free_power", P(pump_hp=10), "not_eligible"),
     # Age-limited accident cover, no land needed
-    ("gopinath_munde_accident", P(age=15), "eligible"),
+    ("gopinath_munde_accident", P(age=30), "eligible"),
     ("gopinath_munde_accident", P(age=80), "not_eligible"),
     # No conditions in the rules
     ("pmfby", P(), "eligible"),
@@ -54,6 +54,23 @@ CASES = [
 def test_rules(store, scheme_id, profile, expected):
     result = evaluate(store.get(scheme_id), profile)
     assert result.status == expected, (scheme_id, profile, result)
+
+
+def test_doubtful_ranges_say_confirm_instead_of_yes(store):
+    # Sources disagree about under-18s; a new well needs 0.40 ha, other items 0.20.
+    for sid, profile in [("gopinath_munde_accident", P(age=15)),
+                         ("ambedkar_krushi_swavalamban", P(land_ha=0.3, category="sc")),
+                         ("birsa_munda_krishi_kranti", P(land_ha=0.3, category="st"))]:
+        result = evaluate(store.get(sid), profile)
+        assert result.status == "unknown" and result.notes_mr, sid
+
+
+def test_skipped_fields_are_not_asked_again(store):
+    results = [evaluate(store.get("pm_kmy"), P())]
+    assert pick_follow_up(results) == "land_ha"
+    assert pick_follow_up(results, frozenset({"land_ha"})) == "age"
+    everything = frozenset(results[0].missing_fields)
+    assert pick_follow_up(results, everything) is None
 
 
 def test_not_eligible_always_has_a_marathi_reason(store):

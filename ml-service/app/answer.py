@@ -61,6 +61,8 @@ def _record(scheme: Scheme, result: EligibilityResult) -> str:
     ]
     if result.reasons_mr:
         lines.append(f"reason: {'; '.join(result.reasons_mr)}")
+    if result.notes_mr:
+        lines.append(f"confirm_at_office: {'; '.join(result.notes_mr)}")
     if result.missing_fields:
         lines.append(f"missing: {', '.join(result.missing_fields)}")
     return "\n".join(lines)

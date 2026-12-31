@@ -13,13 +13,13 @@ services:
     build:
       context: ./ml-service
       args:
-        INSTALL_DENSE: "${INSTALL_DENSE:-true}"
+        INSTALL_DENSE: "${INSTALL_DENSE:-false}"
     env_file: [./ml-service/.env]
-    volumes: [model-cache:/models]   # BGE-M3 is downloaded once and kept here
+    volumes: [model-cache:/models]   # only used when BGE-M3 is switched on
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 15s
-      retries: 40                    # the first start downloads the model
+      retries: 40                    # with BGE-M3, the first start downloads the model
 
   seed:
     build: ./backend

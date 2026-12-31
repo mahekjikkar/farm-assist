@@ -1,38 +1,66 @@
 # Farm Assist 🌾
 
 **A Marathi assistant that tells a farmer in Maharashtra which government schemes they are
-eligible for, why, and how to apply, with every answer backed by official scheme text.**
+eligible for, why, and how to apply, with every answer backed by scheme data with listed sources.**
 
-A farmer fills in a short profile (district, land, category, age...) and asks in Marathi, for
-example *"मला ठिबक सिंचनासाठी अनुदान मिळेल का?"* (can I get a subsidy for drip irrigation?).
-Farm Assist finds the matching schemes by meaning, checks eligibility with exact rules, and
-answers in simple Marathi: which schemes apply, which don't and why, the benefits, the
-documents needed and where to apply. If a deciding fact is missing, it asks one question. If
-nothing matches, it says so instead of guessing.
+![A farmer asks about a pension in Marathi, answers four short questions, sees they are eligible, then checks all 16 schemes](docs/media/demo.gif)
 
-![Python](https://img.shields.io/badge/Python-3.11-blue) ![FastAPI](https://img.shields.io/badge/FastAPI-ML%20service-009688) ![Node](https://img.shields.io/badge/Node.js-20-green) ![MongoDB](https://img.shields.io/badge/MongoDB-7-brightgreen) ![BGE-M3](https://img.shields.io/badge/Embeddings-BGE--M3-orange)
+*Real screen recording, in Marathi with English captions. [Sharper MP4 version](docs/media/demo.mp4).*
+
+![Python](https://img.shields.io/badge/Python-3.11-blue) ![FastAPI](https://img.shields.io/badge/FastAPI-ML%20service-009688) ![Node](https://img.shields.io/badge/Node.js-20-green) ![MongoDB](https://img.shields.io/badge/MongoDB-7-brightgreen) ![CI](https://github.com/mahekjikkar/farm-assist/actions/workflows/ci.yml/badge.svg)
 
 ---
 
-## What's inside
+## What it does
 
-- **16 schemes** (9 central, 7 Maharashtra): PM-KISAN, Namo Shetkari, crop insurance, Kisan
-  Credit Card, drip and sprinkler subsidy, farmer pension, soil health card, Agriculture
-  Infrastructure Fund, farm mechanisation, Gopinath Munde accident relief, Magel Tyala solar
-  pump, Baliraja free power, Magel Tyala farm pond, Dr. Babasaheb Ambedkar Krushi Swavalamban,
-  Birsa Munda Krishi Kranti, Bhausaheb Fundkar orchard. Each has Marathi and English text,
-  eligibility rules as data, documents, the official link, sources and a verification date.
-- **Eligibility engine** in plain, tested code: *eligible*, *not eligible* (with the reason in
-  Marathi), or *unknown* (with the missing fact), including Konkan-specific land limits.
-- **Hybrid retrieval**: BGE-M3 multilingual embeddings plus character n-grams (robust to
-  Marathi word endings), fused by rank.
-- **Grounded answers**: a language model (Gemini by default) writes the Marathi answer from the
-  retrieved records only; a check rejects any answer with a scheme or number not in the source,
-  and falls back to a template built from official fields.
-- **Evaluation**: 115 labelled questions, Recall@k / MRR / refusal metrics, and a quality gate
-  in CI.
-- **Web app**: a Marathi page that works on a phone, accounts by mobile number, application
-  checklist, answer feedback, and a database search fallback if the ML service is down.
+1. The farmer types or speaks a question in Marathi: *"शेतकऱ्यांना पेन्शन मिळते का?"* (do farmers get a pension?).
+2. Search finds the matching schemes. If nothing matches, it says so and gives the helpline.
+3. Rules in code decide *eligible*, *not eligible* (with the reason) or *needs information*.
+   If a deciding fact is missing, it asks one short question, and "I don't know" is a valid answer.
+4. The answer lists benefits, documents, how to apply, sources, and the date they were checked.
+
+The farmer can also skip the question and check all **16 schemes** (7 central, 9 Maharashtra) at once.
+
+## How the project got here
+
+### Version 1: a search demo
+
+A notebook that searched schemes with BGE-M3 and wrote answers with a fine-tuned Llama 3.2 1B
+model, plus a Node API. It had no web page, so there is no screenshot of it.
+
+**Where it broke**
+
+- It never checked whether the farmer qualified for a scheme.
+- The small model wrote fluent Marathi with wrong facts, such as wrong bank names in its own sample output.
+- Its scores meant little: they came from training rows, and the ROUGE tool ignored Marathi letters.
+- The backup search looked for the whole question as one exact phrase, and found the right scheme
+  for 1 of 95 test questions.
+
+### Version 2: correct, but hard to use
+
+Eligibility rules, verified answers, a test set and a first web page. Using it the way a farmer would showed new problems:
+
+| | Version 2 | Version 3 |
+|---|---|---|
+| **First screen.** Version 2 put a nine-field form before the question. Now the question and the microphone come first. | <img src="docs/media/v2-first-screen.png" width="260" alt="Version 2: a long form fills the phone screen"> | <img src="docs/media/v3-first-screen.png" width="260" alt="Version 3: one large question box with a microphone button"> |
+| **Missing fact.** Version 2 sent the farmer back up to the form, and asked again forever if they didn't know. Now the question is answered in place, or skipped. | <img src="docs/media/v2-follow-up.png" width="260" alt="Version 2: the age field is highlighted inside the long form"> | <img src="docs/media/v3-follow-up.png" width="260" alt="Version 3: one question with an answer box and an I don't know option"> |
+
+### Version 3: what was fixed
+
+| What broke in version 2 | Fix |
+|---|---|
+| "I don't know" repeated the same question forever | Skipped facts are remembered; the scheme is shown as "needs information" |
+| Accident relief did not mention the 30-day claim deadline | Added to how to apply |
+| Farmers with 0.20 to 0.40 hectares were told they could get a new well | They are now told to confirm at the office, because a new well needs 0.40 hectares |
+| Amounts were shown even where sources disagree | Removed, or marked "confirm at the office" |
+| Asking about a scheme you don't qualify for could lead to a question about a different scheme | The scheme asked about is answered first |
+| The default setup downloaded a 2.3 GB model | The default now needs no download; BGE-M3 is optional |
+| BGE-M3 had never been measured | Measured on GitHub's servers ([results](#results)) |
+| Tests used a stand-in for MongoDB | CI now starts the whole system with real MongoDB, and also tests it with the ML service stopped |
+
+New in version 3: voice input, reading answers aloud, and checking every scheme at once.
+
+![Version 3 on a computer](docs/media/v3-home.png)
 
 ## Architecture
 
@@ -42,7 +70,7 @@ flowchart LR
     B -->|POST /ask| M[Python FastAPI<br/>ML service]
     B <--> D[(MongoDB)]
     M --> E[Eligibility rules]
-    M --> R[Hybrid retrieval<br/>BGE-M3 + char n-grams]
+    M --> R[Search<br/>character n-grams,<br/>optional BGE-M3]
     M --> L[LLM writer<br/>+ grounding check]
     S[schemes.json] --> M
     S -->|seed| D
@@ -69,16 +97,37 @@ Every design choice and its reason is in **[docs/DESIGN.md](docs/DESIGN.md)**.
 
 ## Results
 
-Measured with `python -m scripts.evaluate --retriever sparse --sweep` on 95 in-domain and 20
-off-topic questions:
+Every search design was run on the same questions, on GitHub's servers
+([workflow](.github/workflows/benchmark.yml), [raw numbers](docs/benchmarks)).
 
-| Retriever | Recall@1 | Recall@3 | MRR | Off-topic refused | Real questions refused |
-|---|---|---|---|---|---|
-| Character n-grams (baseline) | 0.863 | 0.968 | 0.917 | 75% | 3.2% |
-| Hybrid with BGE-M3 | run the command with `--retriever hybrid` | | | | |
+**Main test set** (95 farmer questions, 20 off-topic):
 
-The test questions were written alongside the data, so these numbers are optimistic; real
-farmer questions from the query log should be added over time.
+| Search | Right scheme first | In top 3 | Off-topic refused | Real questions wrongly refused |
+|---|---|---|---|---|
+| Version 1 backup search (exact phrase) | 1% | 1% | – | – |
+| Version 1 main search (BGE-M3, one vector per scheme) | 76% | 95% | – | – |
+| Character n-grams (**default**, no download) | 86% | 97% | 75% | 4% |
+| BGE-M3, four chunks per scheme | 88% | 97% | 90% | 2% |
+| Hybrid of both | **92%** | **99%** | 85% | 2% |
+
+**Everyday wording** (24 farmer questions, 6 off-topic, written later in looser language):
+
+| Search | Right scheme first | In top 3 | Off-topic refused | Real questions wrongly refused |
+|---|---|---|---|---|
+| Character n-grams (**default**) | 54% | 79% | 83% | 25% |
+| BGE-M3, four chunks per scheme | **75%** | **92%** | 100% | 25% |
+| Hybrid of both | 71% | 88% | 100% | 21% |
+
+What this shows:
+
+- **The default search is weaker on everyday wording.** It is the default because it runs anywhere.
+  For real use, switch on hybrid (see below).
+- **All designs wrongly refuse about 1 in 4 or 5 everyday questions.** This is the biggest open problem.
+- The everyday set is small, so one question moves a score by about 4 points.
+- These questions were written during development, not collected from farmers. Expect lower scores in real use.
+  The default search's list of loanwords (सबसिडी → अनुदान) was written alongside the everyday set, so its
+  refusal score there is flattered.
+- Version 1's own data was never in the repository, so all designs search today's data.
 
 ## Quick start
 
@@ -92,9 +141,8 @@ cp backend/.env.example backend/.env            # set JWT_SECRET to a long rando
 docker compose up --build
 ```
 
-Open http://localhost:5000. The first start downloads BGE-M3 (about 2 GB) into a cache volume.
-For a small, fast image without BGE-M3: `INSTALL_DENSE=false docker compose up --build` and set
-`RETRIEVER=sparse` in `ml-service/.env`.
+Open http://localhost:5000. To use the stronger hybrid search (downloads BGE-M3, about 2.3 GB, once), set
+`RETRIEVER=hybrid` in `ml-service/.env` and run `INSTALL_DENSE=true docker compose up --build`.
 
 ### Without Docker
 
@@ -102,9 +150,9 @@ For a small, fast image without BGE-M3: `INSTALL_DENSE=false docker compose up -
 # 1. ML service
 cd ml-service
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dense.txt     # or requirements.txt for the no-download baseline
-cp .env.example .env                      # add GEMINI_API_KEY; RETRIEVER=sparse to skip BGE-M3
-uvicorn app.main:app --port 8000          # API docs at http://localhost:8000/docs
+pip install -r requirements.txt           # requirements-dense.txt for BGE-M3
+cp .env.example .env                      # add GEMINI_API_KEY; RETRIEVER=hybrid for BGE-M3
+uvicorn app.main:app --port 8000 --env-file .env   # API docs at http://localhost:8000/docs
 
 # 2. Backend (needs MongoDB running locally)
 cd ../backend
@@ -119,12 +167,14 @@ Without an API key, everything still works: answers use the template instead of 
 ## Tests and evaluation
 
 ```bash
-cd ml-service && pip install -r requirements-dev.txt && python -m pytest      # 74 tests
-python -m scripts.evaluate --retriever hybrid --sweep                          # retrieval quality
-cd ../backend && npm test                                                      # 12 tests
+cd ml-service && pip install -r requirements-dev.txt && python -m pytest      # 79 tests
+python -m scripts.evaluate --retriever sparse --sweep                          # search quality
+cd ../backend && npm test                                                      # 13 tests
 ```
 
-CI (GitHub Actions) runs all tests and fails if Recall@3 drops below 0.90.
+With the Docker setup running, `python scripts/smoke_test.py` checks the whole system.
+
+CI (GitHub Actions) runs all of these with real MongoDB, and fails if Recall@3 drops below 0.90.
 
 ## API
 
@@ -132,8 +182,8 @@ CI (GitHub Actions) runs all tests and fails if Recall@3 drops below 0.90.
 
 | Method | Path | Purpose |
 |---|---|---|
-| POST | `/ask` | `{question, profile}` → outcome (`answer`, `follow_up`, `no_match`, `none_eligible`), Marathi message, scheme cards with eligibility |
-| POST | `/eligibility` | `{profile}` → eligibility for every scheme, no question needed |
+| POST | `/ask` | `{question, profile, skip_fields}` → outcome (`answer`, `follow_up`, `no_match`, `none_eligible`), Marathi message, scheme cards with eligibility |
+| POST | `/eligibility` | `{profile}` → every scheme, grouped by eligibility |
 | GET | `/schemes`, `/schemes/{id}` | Scheme data |
 | GET | `/health` | Retriever, model, threshold, data version |
 
@@ -145,6 +195,7 @@ CI (GitHub Actions) runs all tests and fails if Recall@3 drops below 0.90.
 | POST | `/api/auth/register`, `/api/auth/login` | – | Account by mobile number; returns a JWT |
 | GET / PUT | `/api/auth/me`, `/api/auth/me/profile` | JWT | Read or update the farmer profile |
 | GET | `/api/schemes`, `/api/schemes/:schemeId` | – | Scheme list and details |
+| POST | `/api/schemes/check` | – | Every scheme checked against the profile sent; nothing is stored |
 | GET | `/api/schemes/eligible` | JWT | Every scheme checked against the saved profile |
 | GET / PUT | `/api/applications` | JWT | The farmer's application checklist |
 | POST | `/api/feedback` | optional | "Was this answer helpful?" |
@@ -166,35 +217,41 @@ farm-assist/
 │   │   └── main.py            FastAPI endpoints
 │   ├── data/schemes.json      16 schemes with rules and sources
 │   ├── eval/questions.jsonl   115 labelled test questions
+│   ├── eval/heldout.jsonl     30 everyday-wording questions
 │   ├── scripts/evaluate.py    Recall@k, MRR, refusal, threshold sweep
+│   ├── scripts/benchmark.py   version 1 and 2 search designs, side by side
 │   └── tests/
 ├── backend/                   Node/Express: accounts, profile, applications, feedback, web page
 │   ├── src/                   app, routes, models, middleware, ML client
 │   ├── public/                Marathi web page
 │   ├── scripts/seed-schemes.js
 │   └── tests/
-├── docs/DESIGN.md             design decisions and reasons
+├── docs/                      design decisions, benchmark numbers, demo media
+├── scripts/smoke_test.py      end-to-end check of the running system
 ├── experiments/               the first version's Llama fine-tuning notebook
 ├── docker-compose.yml
-└── .github/workflows/ci.yml
+└── .github/workflows/         tests, full-system check, search benchmark
 ```
 
 ## Data and limitations
 
-- Scheme details were compiled on 28 December 2026 from official portals (PM-KISAN, PIB, RBI,
+- Scheme details were compiled on 28 December 2026 and partly corrected on 31 December 2026, from official portals (PM-KISAN, PIB, RBI,
   myScheme, MSEDCL, MahaDBT, Zilla Parishad pages) and are listed per scheme. Schemes change:
   check `verified_on` and the sources before relying on an amount.
+- Facts were compared with published extracts of those sources, not with every original document.
+- Voice uses the browser's own speech service (Chrome sends the audio to Google). It has been tested with
+  simulated speech only, not with real voices or accents. The microphone is hidden where unsupported.
 - The Marathi text needs review by a native speaker before real use.
 - This is guidance, not an official decision: the final word is with the scheme's department.
   Kisan Call Centre: 1800-180-1551.
 
 ## Roadmap
 
-- [ ] Measure hybrid retrieval with BGE-M3 and tune its threshold
+- [ ] Refuse fewer real questions asked in everyday wording
 - [ ] Native-speaker review of all Marathi text
 - [ ] Add real farmer questions from the query log to the test set
 - [ ] Fine-tune BGE-M3 on Marathi question → scheme pairs if real-question recall is low
-- [ ] Voice input (Indic speech-to-text) and WhatsApp delivery
+- [ ] Test voice with real speakers; WhatsApp delivery
 - [ ] More schemes, with a reminder when a scheme's data is over 6 months old
 
 ## Tech stack

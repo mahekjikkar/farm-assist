@@ -19,7 +19,7 @@ text, without checking whether the farmer qualified. The new statement adds thre
 | Grounded answers | A wrong amount or condition costs a farmer money or a wasted trip. Every fact must trace to a source. |
 | Next step | The answer ends with documents and where to apply, so the farmer can act. |
 
-Voice input and WhatsApp are planned (section 6), not built yet.
+Voice works through the browser (D23). WhatsApp is planned (section 7), not built yet.
 
 ## 2. Requirements and constraints
 
@@ -43,7 +43,7 @@ human language is messy.**
 |---|---|---|
 | Understand the question | Retrieval (ML embeddings + character n-grams) | Farmers phrase things in endless ways and mix Marathi and English |
 | Know the farmer | Form first; simple pattern matching for facts in the question | Most of it is just asking; patterns cannot invent a land size |
-| Find related schemes | Hybrid search | Must match meaning, not exact words |
+| Find related schemes | Search by character pieces, plus BGE-M3 when switched on | Must survive word endings and different wording |
 | Check eligibility | **Rules in code** | "Land up to 2 hectares" has one right answer |
 | Write the answer | Language model, checked, with a template fallback | Natural Marathi is what LLMs do well; the check keeps it honest |
 | Deliver | Web page (WhatsApp later) | Ordinary software |
@@ -56,7 +56,7 @@ flowchart LR
     B -->|POST /ask| M[Python FastAPI<br/>ML service]
     B <--> D[(MongoDB<br/>users, applications,<br/>feedback, query log,<br/>scheme copy)]
     M --> E[Eligibility rules]
-    M --> R[Hybrid retrieval<br/>BGE-M3 + char n-grams]
+    M --> R[Search<br/>character n-grams,<br/>optional BGE-M3]
     M --> L[LLM writer<br/>+ grounding check]
     S[schemes.json<br/>single source of truth] --> M
     S -->|npm run seed| D
@@ -77,7 +77,7 @@ flowchart LR
 
 ### D1. Curated, structured scheme data as the single source of truth
 
-**Decision.** `ml-service/data/schemes.json`: 16 schemes (9 central, 7 Maharashtra), each with
+**Decision.** `ml-service/data/schemes.json`: 16 schemes (7 central, 9 Maharashtra), each with
 Marathi and English text, eligibility **rules as data**, documents, how to apply, the official
 link, source URLs and a `verified_on` date. It is validated with Pydantic at startup.
 
@@ -141,11 +141,11 @@ scheme name; URLs left out. 16 schemes become 64 chunks.
 the whole description. Starting every chunk with the scheme name keeps each piece tied to its
 scheme. URLs only add noise.
 
-### D6. Hybrid retrieval: BGE-M3 plus character n-grams, fused by rank
+### D6. Character n-grams by default; hybrid with BGE-M3 for real use
 
-**Decision.** `RETRIEVER=hybrid` combines BGE-M3 dense vectors with TF-IDF over character
-2- to 4-grams using Reciprocal Rank Fusion (k = 60). `sparse` and `dense` alone are also
-available.
+**Decision.** The default, `RETRIEVER=sparse`, needs no download, so anyone can run the project in
+minutes. `RETRIEVER=hybrid` is stronger and recommended for real use (section 6). It combines BGE-M3 dense vectors with TF-IDF over character
+2- to 4-grams using Reciprocal Rank Fusion (k = 60). `dense` alone is also available.
 
 **Why.**
 - **BGE-M3** is a strong open multilingual embedding model (100+ languages including Marathi,
@@ -172,7 +172,12 @@ while reading the evaluation numbers.)
 **Threshold.** Chosen with `scripts/evaluate.py --sweep`, which tries every observed score and
 picks the one that maximises off-topic refusals minus twice the false refusals. Refusing a real
 farmer question is weighted as twice as bad, because a shown-but-unrelated scheme is clearly
-labelled, while a refusal leaves the farmer with nothing.
+labelled, while a refusal leaves the farmer with nothing. Cross-validation (choose on four fifths,
+measure on the last fifth) checks that the threshold is not just fitted to its own questions.
+
+**Relative cutoff.** Schemes scoring below 0.7 of the best match are dropped. With the default search
+this shows 1.3 schemes per answer instead of 1.6 and loses no correct one. It was tuned on the
+default search; BGE-M3 scores sit closer together, so there it removes little.
 
 ### D8. No vector database, and no FAISS file
 
@@ -199,7 +204,9 @@ leads with that note when a relevant scheme was ruled out.
 
 **Decision.** When the top schemes are undecided, the assistant asks about the single missing
 fact that would settle the most of them (ties broken by a fixed priority: land, category,
-district, age...). The web page highlights that field in the form.
+district, age...). The web page asks it in
+place, with "I don't know" as an answer (D21). If the scheme the farmer asked about is already ruled
+out, no question is asked.
 
 **Why.** One clear question is easier for a farmer than a list, and the field chosen is the one
 with the most effect.
@@ -267,8 +274,10 @@ fails if sparse Recall@3 drops below 0.90.
 **Why.** Without measurement, no change can be shown to help. The gate stops a data or code
 change from quietly making search worse.
 
-**Caveat.** The questions were written by the same person who wrote the scheme data, so they
-are easier than real farmer questions and the scores are optimistic. Real questions from the
+**Second set.** `eval/heldout.jsonl` has 30 questions in looser, everyday Marathi. It exposed a gap the
+main set hid (section 6).
+
+**Caveat.** Both sets were written during development, so the scores are optimistic. Real questions from the
 query log (D17) should replace them over time.
 
 ### D16. Two services, joined by one HTTP call
@@ -303,7 +312,7 @@ one command.
 ### D18. A plain HTML page, no framework
 
 **Decision.** `backend/public/`: one HTML page, one CSS file, one script. Marathi labels, large
-text, works on a phone. The profile is saved only in the browser (guarded `localStorage`).
+text, works on a phone, fonts served from the project itself. The profile is saved only in the browser (guarded `localStorage`).
 
 **Why.** A small page loads fast on rural connections and has nothing to build. Keeping the
 profile in the browser avoids storing personal data for anonymous users.
@@ -311,33 +320,97 @@ profile in the browser avoids storing personal data for anonymous users.
 ### D19. Docker Compose, a model cache, and CI
 
 **Decision.** `docker compose up --build` starts MongoDB, the ML service, a one-off seed job
-and the backend. BGE-M3 is downloaded once into a named volume. GitHub Actions runs the Python
-tests, the retrieval quality gate and the Node tests on every push and pull request.
+and the backend. If switched on, BGE-M3 is downloaded once into a named volume. GitHub Actions runs
+the Python tests, the quality gate and the Node tests, then starts the whole system with real
+MongoDB and checks it, including with the ML service stopped. A separate workflow measures BGE-M3
+when search code, data or questions change.
 
 **Why.** One command to run means anyone can try it. Caching the model avoids a 2 GB download
-on every restart. CI runs without a model download or API key, so it is fast and free.
+on every restart. The main CI needs no model download or API key, so it is fast and free.
+
+### D20. "Confirm at the office" for borderline cases
+
+**Decision.** A scheme can carry `confirm` rules (a range of land or age plus a Marathi note). Inside
+that range the result is `unknown`, with the note shown.
+
+**Why.** Some conditions depend on something the profile doesn't hold, and some sources disagree. A new
+well needs 0.40 hectares while well repair needs less, and sources give different minimum ages for
+accident relief. "Eligible" and "not eligible" would both be guesses.
+
+### D21. "I don't know" is an answer
+
+**Decision.** The page sends the facts the farmer skipped (`skipFields`), and they are not asked again.
+
+**Why.** Version 2 asked the same question forever. Skipped facts stay unknown, so the scheme is shown
+as "needs information", never as eligible.
+
+### D22. Question first, results as a register
+
+**Decision.** The question box and microphone are the first thing on the screen. The profile fills
+itself in from the follow-up answers. Results are ruled rows like a 7/12 land extract, and each verdict
+has an icon, a word and a color.
+
+**Why.** A nine-field form before the first answer asks for effort before giving value. Rows are quick
+to scan, and the layout is familiar to a landowner. The icon and word keep the verdict clear for people
+who can't tell the colors apart. The gender field was removed because no rule used it.
+
+### D23. Voice through the browser
+
+**Decision.** Speech input and reading aloud use the browser's built-in features (`mr-IN`). The
+microphone is hidden where unsupported, and typing always works.
+
+**Why.** It is free and needs no server or model. **Trade-off:** Chrome sends the audio to Google, which
+the page says when listening starts. Quality with rural accents is unknown: it was tested with
+simulated speech only. An Indic speech model on our own server is the alternative if it proves weak.
 
 ## 6. Evaluation
 
-Run with `python -m scripts.evaluate --retriever <name> --sweep`.
+Every search design was run on the same questions, on GitHub's servers
+([workflow](../.github/workflows/benchmark.yml), [raw numbers](benchmarks)).
 
-| Retriever | Recall@1 | Recall@3 | MRR | Off-topic refused | Real questions refused |
-|---|---|---|---|---|---|
-| sparse (character n-grams), threshold 0.14 | 0.863 | 0.968 | 0.917 | 75% | 3.2% |
-| hybrid (BGE-M3 + n-grams) | to be measured | | | | |
+**Main test set** (95 farmer questions, 20 off-topic):
 
-The hybrid row could not be measured where this version was built (no access to download
-BGE-M3). Run the command above with `--retriever hybrid --sweep`, put the numbers here, and set
-`MATCH_THRESHOLD` to the reported best threshold.
+| Search | Right scheme first | In top 3 | Off-topic refused | Real questions wrongly refused |
+|---|---|---|---|---|
+| Version 1 backup search (exact phrase) | 1% | 1% | – | – |
+| Version 1 main search (BGE-M3, one vector per scheme) | 76% | 95% | – | – |
+| Character n-grams (**default**, no download) | 86% | 97% | 75% | 4% |
+| BGE-M3, four chunks per scheme | 88% | 97% | 90% | 2% |
+| Hybrid of both | **92%** | **99%** | 85% | 2% |
+
+**Everyday wording** (24 farmer questions, 6 off-topic, written later in looser language):
+
+| Search | Right scheme first | In top 3 | Off-topic refused | Real questions wrongly refused |
+|---|---|---|---|---|
+| Character n-grams (**default**) | 54% | 79% | 83% | 25% |
+| BGE-M3, four chunks per scheme | **75%** | **92%** | 100% | 25% |
+| Hybrid of both | 71% | 88% | 100% | 21% |
+
+What this shows:
+
+- **The default search is weaker on everyday wording.** It is the default because it runs anywhere.
+  For real use, switch on hybrid (D6).
+- **All designs wrongly refuse about 1 in 4 or 5 everyday questions.** This is the biggest open problem.
+- The everyday set is small, so one question moves a score by about 4 points.
+- These questions were written during development, not collected from farmers. Expect lower scores in real use.
+  The default search's list of loanwords (सबसिडी → अनुदान) was written alongside the everyday set, so its
+  refusal score there is flattered.
+- Version 1's own data was never in the repository, so all designs search today's data.
+
+**Why hybrid is recommended over BGE-M3 alone.** It is best on the larger set. On the everyday set it is
+one question behind, which is too few to decide on.
+
+**Why thresholds were not lowered for the everyday set.** That would tune them on the questions meant to
+check them. More real questions are needed first.
 
 ## 7. Known limits and next steps
 
 1. **Review the Marathi text** with a native speaker and re-verify every amount against its
    source (`verified_on`).
-2. **Measure hybrid retrieval** and tune its threshold (section 6).
+2. **Refuse fewer real questions** in everyday wording (section 6).
 3. **Grow the test set from real questions** in the query log, especially no-match ones.
 4. **Fine-tune BGE-M3** on question → scheme pairs if Recall@3 on real questions is low.
-5. **Voice input** (an Indic speech-to-text model) and **WhatsApp** delivery.
+5. **Test voice with real speakers**, and add **WhatsApp** delivery.
 6. **More schemes** (horticulture, animal husbandry, fisheries, district schemes), with a
    scheduled job that flags schemes whose `verified_on` is older than 6 months.
 7. **Claim-level checking** for non-numeric facts (an NLI model), beyond the number check.

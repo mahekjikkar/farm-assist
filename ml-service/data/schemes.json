@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-28",
-  "notes": "Compiled from official and official-adjacent sources listed per scheme. Marathi text was written for this project and must be reviewed by a native Marathi speaker before real use. Amounts and rules change: re-verify each scheme against its source before every release.",
+  "version": "2026-12-31",
+  "notes": "Compiled from the sources listed per scheme. verified_on is the date the key facts were last compared with published extracts of those sources. Marathi text was written for this project and must be reviewed by a native Marathi speaker before real use. Amounts and rules change: re-verify each scheme against its source before every release.",
   "schemes": [
     {
       "id": "pm_kisan",
@@ -8,14 +8,26 @@
       "name_en": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
       "name_mr": "प्रधानमंत्री किसान सन्मान निधी (पीएम-किसान)",
       "department": "Ministry of Agriculture and Farmers Welfare, Government of India",
-      "keywords_mr": ["किसान सन्मान निधी", "६००० रुपये", "वर्षाला पैसे", "हप्ता", "थेट खात्यात पैसे", "उत्पन्न सहाय्य"],
+      "keywords_mr": [
+        "किसान सन्मान निधी",
+        "६००० रुपये",
+        "वर्षाला पैसे",
+        "हप्ता",
+        "थेट खात्यात पैसे",
+        "उत्पन्न सहाय्य"
+      ],
       "summary_en": "Income support of Rs 6,000 per year to landholding farmer families, paid directly to the bank account.",
       "summary_mr": "जमीनधारक शेतकरी कुटुंबांना दरवर्षी ६,००० रुपये उत्पन्न सहाय्य थेट बँक खात्यात दिले जाते.",
       "benefits_en": "Rs 6,000 per year in three instalments of Rs 2,000 each, by direct benefit transfer.",
       "benefits_mr": "दरवर्षी ६,००० रुपये, प्रत्येकी २,००० रुपयांच्या तीन हप्त्यांमध्ये, थेट लाभ हस्तांतरणाद्वारे (DBT).",
       "eligibility_en": "Landholding farmer families (husband, wife and minor children) whose land is recorded in their name. e-KYC is mandatory. Excluded: institutional landholders, income tax payers, serving or retired government employees (except Group D / MTS), holders of constitutional posts, MPs, MLAs, mayors, pensioners with monthly pension of Rs 10,000 or more, and practising professionals such as doctors, engineers, lawyers and chartered accountants. Land acquired after 1 February 2019 can lead to exclusion.",
       "eligibility_mr": "ज्यांच्या नावावर जमीन नोंद आहे अशी शेतकरी कुटुंबे (पती, पत्नी आणि अल्पवयीन मुले) पात्र आहेत. ई-केवायसी बंधनकारक आहे. अपात्र: संस्थात्मक जमीनधारक, आयकर भरणारे, सेवेतील किंवा निवृत्त सरकारी कर्मचारी (गट-ड वगळून), घटनात्मक पदधारक, खासदार, आमदार, महापौर, दरमहा १०,००० रुपये किंवा अधिक पेन्शन घेणारे, आणि डॉक्टर, अभियंता, वकील, सनदी लेखापाल असे व्यावसायिक. १ फेब्रुवारी २०१९ नंतर मिळालेल्या जमिनीमुळे अपात्रता येऊ शकते.",
-      "documents_mr": ["आधार कार्ड", "७/१२ उतारा व ८-अ", "आधार जोडलेले बँक खाते", "मोबाईल क्रमांक"],
+      "documents_mr": [
+        "आधार कार्ड",
+        "७/१२ उतारा व ८-अ",
+        "आधार जोडलेले बँक खाते",
+        "मोबाईल क्रमांक"
+      ],
       "how_to_apply_mr": "pmkisan.gov.in वर 'नवीन शेतकरी नोंदणी' करा किंवा जवळच्या आपले सरकार सेवा केंद्र / CSC मध्ये नोंदणी करा. नंतर ई-केवायसी पूर्ण करा.",
       "apply_url": "https://pmkisan.gov.in/",
       "rules": {
@@ -24,8 +36,14 @@
         "exclude_govt_employee": true
       },
       "sources": [
-        {"title": "PM-KISAN portal", "url": "https://pmkisan.gov.in/"},
-        {"title": "myScheme: PM-KISAN", "url": "https://www.myscheme.gov.in/schemes/pm-kisan"}
+        {
+          "title": "PM-KISAN portal",
+          "url": "https://pmkisan.gov.in/"
+        },
+        {
+          "title": "myScheme: PM-KISAN",
+          "url": "https://www.myscheme.gov.in/schemes/pm-kisan"
+        }
       ],
       "verified_on": "2026-12-28",
       "review_status": "needs_marathi_review"
@@ -36,14 +54,23 @@
       "name_en": "Namo Shetkari Mahasanman Nidhi Yojana",
       "name_mr": "नमो शेतकरी महासन्मान निधी योजना",
       "department": "Agriculture Department, Government of Maharashtra",
-      "keywords_mr": ["नमो शेतकरी", "राज्याचे ६००० रुपये", "पीएम किसान सोबत", "१२००० रुपये", "हप्ता"],
+      "keywords_mr": [
+        "नमो शेतकरी",
+        "राज्याचे ६००० रुपये",
+        "पीएम किसान सोबत",
+        "१२००० रुपये",
+        "हप्ता"
+      ],
       "summary_en": "Maharashtra adds Rs 6,000 per year on top of PM-KISAN for the same eligible farmer families.",
       "summary_mr": "पीएम-किसानसाठी पात्र असलेल्या शेतकरी कुटुंबांना महाराष्ट्र सरकार दरवर्षी आणखी ६,००० रुपये देते.",
       "benefits_en": "Rs 6,000 per year in instalments of Rs 2,000, so a PM-KISAN family in Maharashtra receives Rs 12,000 per year in total.",
       "benefits_mr": "दरवर्षी ६,००० रुपये, २,००० रुपयांच्या हप्त्यांमध्ये. त्यामुळे पीएम-किसानसह एकूण १२,००० रुपये दरवर्षी मिळतात.",
       "eligibility_en": "Farmer families in Maharashtra that are eligible for PM-KISAN. No separate registration is needed; PM-KISAN beneficiaries are covered automatically. An Aadhaar-linked, DBT-enabled bank account is required.",
       "eligibility_mr": "पीएम-किसानसाठी पात्र असलेली महाराष्ट्रातील शेतकरी कुटुंबे. वेगळी नोंदणी करण्याची गरज नाही; पीएम-किसानचे लाभार्थी आपोआप समाविष्ट होतात. आधार जोडलेले, DBT सुरू असलेले बँक खाते आवश्यक आहे.",
-      "documents_mr": ["पीएम-किसान नोंदणी क्रमांक", "आधार जोडलेले बँक खाते"],
+      "documents_mr": [
+        "पीएम-किसान नोंदणी क्रमांक",
+        "आधार जोडलेले बँक खाते"
+      ],
       "how_to_apply_mr": "वेगळा अर्ज नाही. पीएम-किसानमध्ये नोंदणी आणि ई-केवायसी पूर्ण असावी. स्थिती nsmny.mahait.org वर तपासा.",
       "apply_url": "https://nsmny.mahait.org/",
       "rules": {
@@ -52,8 +79,14 @@
         "exclude_govt_employee": true
       },
       "sources": [
-        {"title": "myScheme: Namo Shetkari Mahasanman Nidhi Yojana", "url": "https://www.myscheme.gov.in/schemes/namo-shetkari-mahasanman-nidhi-yojana"},
-        {"title": "Public Services Map: NSMNY", "url": "https://www.publicservicesmap.in/schemes/namo-shetkari-mahasanman-nidhi-yojana?lang=en"}
+        {
+          "title": "myScheme: Namo Shetkari Mahasanman Nidhi Yojana",
+          "url": "https://www.myscheme.gov.in/schemes/namo-shetkari-mahasanman-nidhi-yojana"
+        },
+        {
+          "title": "Public Services Map: NSMNY",
+          "url": "https://www.publicservicesmap.in/schemes/namo-shetkari-mahasanman-nidhi-yojana?lang=en"
+        }
       ],
       "verified_on": "2026-12-28",
       "review_status": "needs_marathi_review"
@@ -64,23 +97,46 @@
       "name_en": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
       "name_mr": "प्रधानमंत्री पीक विमा योजना",
       "department": "Ministry of Agriculture and Farmers Welfare, Government of India",
-      "keywords_mr": ["पीक विमा", "पिकाचे नुकसान", "दुष्काळ", "अतिवृष्टी", "गारपीट", "पूर", "विमा हप्ता", "नुकसान भरपाई"],
+      "keywords_mr": [
+        "पीक विमा",
+        "पिकाचे नुकसान",
+        "दुष्काळ",
+        "अतिवृष्टी",
+        "गारपीट",
+        "पूर",
+        "विमा हप्ता",
+        "नुकसान भरपाई"
+      ],
       "summary_en": "Crop insurance against yield loss from drought, dry spells, floods, hailstorms and similar risks, at a low farmer premium.",
       "summary_mr": "दुष्काळ, पावसाचा खंड, पूर, गारपीट अशा कारणांमुळे पिकाचे उत्पादन घटल्यास कमी हप्त्यात पीक विमा संरक्षण.",
       "benefits_en": "The farmer pays at most 2% of the sum insured for kharif food and oilseed crops, 1.5% for rabi food and oilseed crops, and 5% for annual commercial and horticultural crops. The Centre and the State pay the rest of the premium. Maharashtra's earlier Re 1 premium scheme was discontinued in 2025, so farmers again pay this share.",
       "benefits_mr": "शेतकरी खरीप अन्नधान्य व तेलबिया पिकांसाठी विमा रकमेच्या जास्तीत जास्त २%, रब्बी अन्नधान्य व तेलबिया पिकांसाठी १.५% आणि वार्षिक व्यापारी व फळपिकांसाठी ५% हप्ता भरतो. उर्वरित हप्ता केंद्र आणि राज्य सरकार भरते. महाराष्ट्राची १ रुपयात पीक विमा योजना २०२५ मध्ये बंद झाली, त्यामुळे शेतकऱ्यांना पुन्हा हा हिस्सा भरावा लागतो.",
       "eligibility_en": "All farmers growing notified crops in notified areas, including tenant farmers and sharecroppers, who have an insurable interest in the crop. Enrolment must be done before the season's cut-off date.",
       "eligibility_mr": "अधिसूचित क्षेत्रात अधिसूचित पिके घेणारे सर्व शेतकरी, ज्यात कुळ शेतकरी आणि वाटेकरी शेतकरीही येतात. हंगामाच्या अंतिम तारखेपूर्वी नोंदणी करणे आवश्यक आहे.",
-      "documents_mr": ["आधार कार्ड", "७/१२ उतारा किंवा कुळ/भाडेपट्टा करार", "पेरणी प्रमाणपत्र / पीक पेरा", "बँक खाते तपशील"],
+      "documents_mr": [
+        "आधार कार्ड",
+        "७/१२ उतारा किंवा कुळ/भाडेपट्टा करार",
+        "पेरणी प्रमाणपत्र / पीक पेरा",
+        "बँक खाते तपशील"
+      ],
       "how_to_apply_mr": "pmfby.gov.in वर 'Farmer Corner' मधून, बँकेत, किंवा CSC / आपले सरकार सेवा केंद्रातून हंगामाच्या अंतिम तारखेपूर्वी अर्ज करा.",
       "apply_url": "https://pmfby.gov.in/",
       "rules": {
         "requires_land": false
       },
       "sources": [
-        {"title": "PIB: PMFBY salient features", "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1738233"},
-        {"title": "PIB: PMFBY in Maharashtra, Dec 2025", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2199678"},
-        {"title": "ThePrint: Maharashtra replaces Re 1 crop insurance", "url": "https://theprint.in/india/maharashtra-brings-new-crop-insurance-scheme-farmers-to-pay-1-5-2-pc-amount-as-premium/2609018"}
+        {
+          "title": "PIB: PMFBY salient features",
+          "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1738233"
+        },
+        {
+          "title": "PIB: PMFBY in Maharashtra, Dec 2025",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2199678"
+        },
+        {
+          "title": "ThePrint: Maharashtra replaces Re 1 crop insurance",
+          "url": "https://theprint.in/india/maharashtra-brings-new-crop-insurance-scheme-farmers-to-pay-1-5-2-pc-amount-as-premium/2609018"
+        }
       ],
       "verified_on": "2026-12-28",
       "review_status": "needs_marathi_review"
@@ -91,24 +147,44 @@
       "name_en": "Kisan Credit Card with Modified Interest Subvention Scheme (KCC / MISS)",
       "name_mr": "किसान क्रेडिट कार्ड (व्याज सवलत योजना)",
       "department": "Ministry of Agriculture and Farmers Welfare; implemented by banks with RBI and NABARD",
-      "keywords_mr": ["किसान क्रेडिट कार्ड", "पीक कर्ज", "कमी व्याज", "४ टक्के व्याज", "कर्ज", "बिनतारण कर्ज", "पशुपालन कर्ज", "मत्स्यपालन कर्ज"],
+      "keywords_mr": [
+        "किसान क्रेडिट कार्ड",
+        "पीक कर्ज",
+        "कमी व्याज",
+        "४ टक्के व्याज",
+        "कर्ज",
+        "बिनतारण कर्ज",
+        "पशुपालन कर्ज",
+        "मत्स्यपालन कर्ज"
+      ],
       "summary_en": "Short-term crop and allied-activity loans through a Kisan Credit Card at a concessional interest rate.",
       "summary_mr": "किसान क्रेडिट कार्डद्वारे पीक कर्ज व पूरक व्यवसायासाठी (पशुपालन, दुग्ध, मत्स्य) सवलतीच्या व्याजदराने अल्पमुदतीचे कर्ज.",
-      "benefits_en": "Short-term loans up to Rs 3 lakh at 7% interest. Farmers who repay on time get a further 3% prompt repayment incentive, so the effective rate is 4%. Loans up to Rs 2 lakh need no collateral.",
-      "benefits_mr": "३ लाख रुपयांपर्यंत अल्पमुदतीचे कर्ज ७% व्याजदराने. वेळेवर परतफेड करणाऱ्या शेतकऱ्यांना आणखी ३% प्रोत्साहन मिळते, म्हणजे प्रत्यक्ष व्याजदर ४% होतो. २ लाख रुपयांपर्यंतच्या कर्जासाठी तारण लागत नाही.",
+      "benefits_en": "Short-term loans up to Rs 3 lakh in total (of which at most Rs 2 lakh for animal husbandry, dairy, fisheries or beekeeping) at 7% interest. Farmers who repay on time get a further 3% incentive, so the effective rate is 4%. These are the RBI terms for 2025-26; ask your bank for this year's limit. Loans up to Rs 2 lakh need no collateral.",
+      "benefits_mr": "एकूण ३ लाख रुपयांपर्यंत अल्पमुदतीचे कर्ज ७% व्याजदराने (त्यापैकी पशुपालन, दुग्ध, मत्स्य किंवा मधमाशी पालनासाठी जास्तीत जास्त २ लाख रुपये). वेळेवर परतफेड केल्यास आणखी ३% सवलत, म्हणजे प्रत्यक्ष व्याजदर ४%. या रिझर्व्ह बँकेच्या २०२५-२६ च्या अटी आहेत; या वर्षीची मर्यादा बँकेत विचारा. २ लाख रुपयांपर्यंतच्या कर्जासाठी तारण लागत नाही.",
       "eligibility_en": "Owner-cultivators, tenant farmers, oral lessees, sharecroppers, self-help groups and joint liability groups of farmers, and farmers in animal husbandry or fisheries. Aadhaar linkage is mandatory for the interest subvention.",
       "eligibility_mr": "स्वतः शेती करणारे जमीनमालक, कुळ शेतकरी, तोंडी भाडेपट्टेदार, वाटेकरी, शेतकऱ्यांचे बचत गट व संयुक्त जबाबदारी गट, तसेच पशुपालन व मत्स्यपालन करणारे शेतकरी. व्याज सवलतीसाठी आधार जोडणी बंधनकारक आहे.",
-      "documents_mr": ["आधार कार्ड", "७/१२ उतारा किंवा भाडेपट्टा कागदपत्रे", "पासपोर्ट आकाराचा फोटो", "बँकेचा अर्ज"],
+      "documents_mr": [
+        "आधार कार्ड",
+        "७/१२ उतारा किंवा भाडेपट्टा कागदपत्रे",
+        "पासपोर्ट आकाराचा फोटो",
+        "बँकेचा अर्ज"
+      ],
       "how_to_apply_mr": "जवळच्या बँक शाखेत (राष्ट्रीयीकृत, सहकारी किंवा ग्रामीण बँक) अर्ज करा. पीएम-किसान लाभार्थ्यांसाठी सोपा अर्ज उपलब्ध आहे.",
       "apply_url": "https://www.myscheme.gov.in/schemes/kcc",
       "rules": {
         "requires_land": false
       },
       "sources": [
-        {"title": "RBI: MISS circular for FY 2025-26 (13 Jan 2026)", "url": "https://www.rbi.org.in/Scripts/FS_Notification.aspx?Id=13270"},
-        {"title": "PIB: Continuation of MISS for 2025-26", "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2132139"}
+        {
+          "title": "RBI: MISS circular for FY 2025-26 (13 Jan 2026)",
+          "url": "https://www.rbi.org.in/Scripts/FS_Notification.aspx?Id=13270"
+        },
+        {
+          "title": "PIB: Continuation of MISS for 2025-26",
+          "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2132139"
+        }
       ],
-      "verified_on": "2026-12-28",
+      "verified_on": "2026-12-31",
       "review_status": "needs_marathi_review"
     },
     {
@@ -117,14 +193,27 @@
       "name_en": "Per Drop More Crop: Micro Irrigation (drip and sprinkler)",
       "name_mr": "प्रति थेंब अधिक पीक: सूक्ष्म सिंचन (ठिबक व तुषार) अनुदान",
       "department": "Ministry of Agriculture and Farmers Welfare; Maharashtra Agriculture Department via MahaDBT",
-      "keywords_mr": ["ठिबक सिंचन", "तुषार सिंचन", "स्प्रिंकलर", "ड्रिप", "सूक्ष्म सिंचन", "पाणी बचत", "सिंचन अनुदान"],
+      "keywords_mr": [
+        "ठिबक सिंचन",
+        "तुषार सिंचन",
+        "स्प्रिंकलर",
+        "ड्रिप",
+        "सूक्ष्म सिंचन",
+        "पाणी बचत",
+        "सिंचन अनुदान"
+      ],
       "summary_en": "Subsidy for installing drip and sprinkler irrigation systems.",
       "summary_mr": "ठिबक आणि तुषार सिंचन संच बसवण्यासाठी अनुदान.",
       "benefits_en": "55% of the cost for small and marginal farmers (up to 2 hectares) and 45% for other farmers, for an area of up to 5 hectares per beneficiary. Maharashtra adds top-up subsidy under its own schemes. Paid by direct benefit transfer.",
       "benefits_mr": "अल्प व अत्यल्प भूधारक शेतकऱ्यांना (२ हेक्टरपर्यंत) खर्चाच्या ५५% आणि इतर शेतकऱ्यांना ४५% अनुदान, प्रति लाभार्थी जास्तीत जास्त ५ हेक्टर क्षेत्रासाठी. महाराष्ट्र राज्य स्वतःच्या योजनेतून पूरक अनुदान देते. रक्कम थेट खात्यात जमा होते.",
       "eligibility_en": "Farmers with land in their name and a water source. Aadhaar is required. Assistance is limited to 5 hectares per beneficiary.",
       "eligibility_mr": "स्वतःच्या नावावर जमीन आणि पाण्याचा स्रोत असलेले शेतकरी. आधार आवश्यक आहे. अनुदान प्रति लाभार्थी ५ हेक्टरपर्यंत मर्यादित आहे.",
-      "documents_mr": ["आधार कार्ड", "७/१२ उतारा व ८-अ", "बँक खाते तपशील", "संच विक्रेत्याचे कोटेशन / बिल"],
+      "documents_mr": [
+        "आधार कार्ड",
+        "७/१२ उतारा व ८-अ",
+        "बँक खाते तपशील",
+        "संच विक्रेत्याचे कोटेशन / बिल"
+      ],
       "how_to_apply_mr": "mahadbt.maharashtra.gov.in/Farmer वर शेतकरी म्हणून नोंदणी करून 'सिंचन साधने व सुविधा' मधून अर्ज करा.",
       "apply_url": "https://mahadbt.maharashtra.gov.in/Farmer",
       "rules": {
@@ -132,8 +221,14 @@
         "requires_water_source": true
       },
       "sources": [
-        {"title": "PMKSY FAQ (pattern of assistance)", "url": "https://Pmksy.gov.in/pdfLinks/FAQ.pdf"},
-        {"title": "PIB: Water-smart farming with Per Drop More Crop (Aug 2026)", "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc_9732_20260829_12330401.pdf"}
+        {
+          "title": "PMKSY FAQ (pattern of assistance)",
+          "url": "https://Pmksy.gov.in/pdfLinks/FAQ.pdf"
+        },
+        {
+          "title": "PIB: Water-smart farming with Per Drop More Crop (Aug 2026)",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc_9732_20260829_12330401.pdf"
+        }
       ],
       "verified_on": "2026-12-28",
       "review_status": "needs_marathi_review"
@@ -144,14 +239,25 @@
       "name_en": "Pradhan Mantri Kisan Maan-Dhan Yojana (PM-KMY)",
       "name_mr": "प्रधानमंत्री किसान मानधन योजना (शेतकरी पेन्शन)",
       "department": "Ministry of Agriculture and Farmers Welfare; pension fund managed by LIC",
-      "keywords_mr": ["पेन्शन", "निवृत्तीवेतन", "म्हातारपण", "६० वर्षांनंतर", "दरमहा ३००० रुपये", "मानधन"],
+      "keywords_mr": [
+        "पेन्शन",
+        "निवृत्तीवेतन",
+        "म्हातारपण",
+        "६० वर्षांनंतर",
+        "दरमहा ३००० रुपये",
+        "मानधन"
+      ],
       "summary_en": "Voluntary, contributory old-age pension of Rs 3,000 per month from age 60 for small and marginal farmers.",
       "summary_mr": "अल्प व अत्यल्प भूधारक शेतकऱ्यांसाठी ऐच्छिक, अंशदायी पेन्शन योजना: वयाच्या ६० वर्षांनंतर दरमहा ३,००० रुपये.",
       "benefits_en": "Minimum assured pension of Rs 3,000 per month after age 60. The farmer pays Rs 55 to Rs 200 per month depending on entry age, and the Central Government pays an equal amount.",
       "benefits_mr": "६० वर्षांनंतर दरमहा किमान ३,००० रुपये खात्रीशीर पेन्शन. शेतकरी प्रवेशाच्या वयानुसार दरमहा ५५ ते २०० रुपये भरतो आणि तेवढीच रक्कम केंद्र सरकार भरते.",
       "eligibility_en": "Small and marginal farmers with cultivable land of up to 2 hectares in the land records, aged 18 to 40 years at entry. Excluded: people covered by NPS, ESIC or EPFO and other statutory social security schemes, and the same exclusions as PM-KISAN.",
       "eligibility_mr": "जमीन नोंदीनुसार २ हेक्टरपर्यंत लागवडयोग्य जमीन असलेले, प्रवेशाच्या वेळी १८ ते ४० वर्षे वयाचे अल्प व अत्यल्प भूधारक शेतकरी. अपात्र: NPS, ESIC, EPFO किंवा इतर वैधानिक सामाजिक सुरक्षा योजनेत असलेले, आणि पीएम-किसानप्रमाणेच इतर अपवाद.",
-      "documents_mr": ["आधार कार्ड", "७/१२ उतारा", "बँक खाते किंवा पीएम-किसान खाते"],
+      "documents_mr": [
+        "आधार कार्ड",
+        "७/१२ उतारा",
+        "बँक खाते किंवा पीएम-किसान खाते"
+      ],
       "how_to_apply_mr": "जवळच्या CSC केंद्रात किंवा maandhan.in वर नोंदणी करा.",
       "apply_url": "https://maandhan.in/",
       "rules": {
@@ -163,8 +269,14 @@
         "exclude_govt_employee": true
       },
       "sources": [
-        {"title": "PIB: PM-KMY FAQ", "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/jan/doc20221185101.pdf"},
-        {"title": "Vikaspedia: PM Kisan Maandhan Yojana", "url": "https://vikaspedia.in/agriculture/agri-insurance/pm-kisan-maandhan-yojana"}
+        {
+          "title": "PIB: PM-KMY FAQ",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/jan/doc20221185101.pdf"
+        },
+        {
+          "title": "Vikaspedia: PM Kisan Maandhan Yojana",
+          "url": "https://vikaspedia.in/agriculture/agri-insurance/pm-kisan-maandhan-yojana"
+        }
       ],
       "verified_on": "2026-12-28",
       "review_status": "needs_marathi_review"
@@ -175,23 +287,43 @@
       "name_en": "Soil Health Card Scheme",
       "name_mr": "मृदा आरोग्य पत्रिका योजना",
       "department": "Ministry of Agriculture and Farmers Welfare, Government of India",
-      "keywords_mr": ["माती परीक्षण", "मृदा आरोग्य", "खत मात्रा", "जमिनीची सुपीकता", "माती तपासणी"],
+      "keywords_mr": [
+        "माती परीक्षण",
+        "मृदा आरोग्य",
+        "खत मात्रा",
+        "जमिनीची सुपीकता",
+        "माती तपासणी"
+      ],
       "summary_en": "Free soil testing with a card that recommends nutrients and fertiliser doses for the farmer's field.",
       "summary_mr": "शेतातील मातीची मोफत तपासणी करून पोषक घटक व खतांच्या मात्रेची शिफारस असलेली पत्रिका दिली जाते.",
-      "benefits_en": "Soil test of the farm at no cost and a Soil Health Card with crop-wise fertiliser and nutrient recommendations.",
-      "benefits_mr": "शेताच्या मातीची मोफत तपासणी आणि पिकनिहाय खत व पोषक घटकांच्या शिफारशी असलेली मृदा आरोग्य पत्रिका.",
+      "benefits_en": "Free soil test on 12 parameters and a Soil Health Card with crop-wise fertiliser and nutrient recommendations. A card is issued for each farm once every 3 years.",
+      "benefits_mr": "मातीची १२ घटकांसाठी मोफत तपासणी आणि पिकनिहाय खत व पोषक घटकांच्या शिफारशी असलेली मृदा आरोग्य पत्रिका. प्रत्येक शेतासाठी दर ३ वर्षांनी एकदा पत्रिका मिळते.",
       "eligibility_en": "All farmers.",
       "eligibility_mr": "सर्व शेतकरी.",
-      "documents_mr": ["आधार कार्ड", "शेताचा सर्वे / गट क्रमांक"],
+      "documents_mr": [
+        "आधार कार्ड",
+        "शेताचा सर्वे / गट क्रमांक"
+      ],
       "how_to_apply_mr": "तालुका कृषी अधिकारी कार्यालय किंवा कृषी सहाय्यकाशी संपर्क साधा; माहिती soilhealth.dac.gov.in वर पहा.",
       "apply_url": "https://soilhealth.dac.gov.in/",
       "rules": {
         "requires_land": false
       },
       "sources": [
-        {"title": "Soil Health Card portal", "url": "https://soilhealth.dac.gov.in/"}
+        {
+          "title": "PIB: Soil Health Card (Aug 2025)",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/aug/doc2025816613501.pdf"
+        },
+        {
+          "title": "myScheme: Soil Health Card",
+          "url": "https://myscheme.gov.in/schemes/rkvyshfshc"
+        },
+        {
+          "title": "Soil Health Card portal",
+          "url": "https://soilhealth.dac.gov.in/"
+        }
       ],
-      "verified_on": "2026-12-28",
+      "verified_on": "2026-12-31",
       "review_status": "needs_marathi_review"
     },
     {
@@ -200,22 +332,41 @@
       "name_en": "Agriculture Infrastructure Fund (AIF)",
       "name_mr": "कृषी पायाभूत सुविधा निधी",
       "department": "Ministry of Agriculture and Farmers Welfare, Government of India",
-      "keywords_mr": ["गोदाम", "शीतगृह", "कोल्ड स्टोरेज", "प्रक्रिया उद्योग", "पायाभूत सुविधा कर्ज", "व्याज सवलत", "शेतकरी उत्पादक कंपनी"],
+      "keywords_mr": [
+        "गोदाम",
+        "शीतगृह",
+        "कोल्ड स्टोरेज",
+        "प्रक्रिया उद्योग",
+        "पायाभूत सुविधा कर्ज",
+        "व्याज सवलत",
+        "शेतकरी उत्पादक कंपनी"
+      ],
       "summary_en": "Loans with interest subvention and credit guarantee for post-harvest and farm-gate infrastructure such as warehouses and cold storage.",
       "summary_mr": "गोदाम, शीतगृह यांसारख्या काढणीपश्चात व शेतस्तरावरील पायाभूत सुविधांसाठी व्याज सवलत आणि कर्ज हमीसह कर्ज.",
       "benefits_en": "3% per year interest subvention on loans up to Rs 2 crore for up to 7 years, and credit guarantee cover up to Rs 2 crore with the fee paid by the Government. Lending rate is capped at 9% for loans up to Rs 2 crore.",
       "benefits_mr": "२ कोटी रुपयांपर्यंतच्या कर्जावर ७ वर्षांपर्यंत दरवर्षी ३% व्याज सवलत, आणि २ कोटी रुपयांपर्यंत कर्ज हमी (हमी शुल्क सरकार भरते). २ कोटींपर्यंतच्या कर्जावर व्याजदर जास्तीत जास्त ९% आहे.",
       "eligibility_en": "Farmers, farmer producer organisations (FPOs), primary agricultural credit societies (PACS), self-help groups, agri-entrepreneurs, start-ups and similar entities building eligible agri-infrastructure projects.",
       "eligibility_mr": "पात्र कृषी पायाभूत प्रकल्प उभारणारे शेतकरी, शेतकरी उत्पादक संस्था (FPO), प्राथमिक कृषी पतसंस्था (PACS), बचत गट, कृषी उद्योजक व स्टार्टअप.",
-      "documents_mr": ["प्रकल्प अहवाल (DPR)", "आधार / ओळखपत्र", "जमीन किंवा जागेची कागदपत्रे", "बँक कर्ज अर्ज"],
+      "documents_mr": [
+        "प्रकल्प अहवाल (DPR)",
+        "आधार / ओळखपत्र",
+        "जमीन किंवा जागेची कागदपत्रे",
+        "बँक कर्ज अर्ज"
+      ],
       "how_to_apply_mr": "agriinfra.dac.gov.in वर अर्ज करा आणि सहभागी बँकेमार्फत कर्ज घ्या.",
       "apply_url": "https://agriinfra.dac.gov.in/",
       "rules": {
         "requires_land": false
       },
       "sources": [
-        {"title": "myScheme: Agriculture Infrastructure Fund", "url": "https://myscheme.gov.in/schemes/aif"},
-        {"title": "Lok Sabha answer on AIF", "url": "https://eparlib.sansad.in/bitstream/123456789/2989215/1/AU325_6jjN7F.pdf"}
+        {
+          "title": "myScheme: Agriculture Infrastructure Fund",
+          "url": "https://myscheme.gov.in/schemes/aif"
+        },
+        {
+          "title": "Lok Sabha answer on AIF",
+          "url": "https://eparlib.sansad.in/bitstream/123456789/2989215/1/AU325_6jjN7F.pdf"
+        }
       ],
       "verified_on": "2026-12-28",
       "review_status": "needs_marathi_review"
@@ -226,25 +377,45 @@
       "name_en": "Farm Mechanisation subsidy (tractor and implements, via MahaDBT)",
       "name_mr": "कृषी यांत्रिकीकरण अनुदान (ट्रॅक्टर व औजारे)",
       "department": "Maharashtra Agriculture Department (Sub-Mission on Agricultural Mechanization and state schemes) via MahaDBT",
-      "keywords_mr": ["ट्रॅक्टर अनुदान", "पॉवर टिलर", "औजारे", "यांत्रिकीकरण", "रोटाव्हेटर", "मळणी यंत्र", "कृषी यंत्र"],
+      "keywords_mr": [
+        "ट्रॅक्टर अनुदान",
+        "पॉवर टिलर",
+        "औजारे",
+        "यांत्रिकीकरण",
+        "रोटाव्हेटर",
+        "मळणी यंत्र",
+        "कृषी यंत्र"
+      ],
       "summary_en": "Subsidy on tractors, power tillers and farm implements, applied for on the MahaDBT portal.",
       "summary_mr": "ट्रॅक्टर, पॉवर टिलर आणि शेती औजारांच्या खरेदीवर अनुदान; अर्ज महाडीबीटी पोर्टलवर.",
-      "benefits_en": "Generally 50% of the cost for SC, ST, small and marginal and women farmers, and 40% for other farmers, subject to a ceiling for each machine (for example, for a 2WD tractor of 20 to 40 PTO HP the ceilings have been about Rs 3 lakh and Rs 2.4 lakh respectively). Check the current year's table on MahaDBT.",
-      "benefits_mr": "साधारणपणे अनुसूचित जाती, अनुसूचित जमाती, अल्प व अत्यल्प भूधारक आणि महिला शेतकऱ्यांना खर्चाच्या ५०% आणि इतर शेतकऱ्यांना ४०% अनुदान, प्रत्येक यंत्रासाठी कमाल मर्यादेच्या अधीन (उदा. २० ते ४० PTO HP च्या 2WD ट्रॅक्टरसाठी कमाल मर्यादा अनुक्रमे सुमारे ३ लाख आणि २.४ लाख रुपये). चालू वर्षाची तक्ता महाडीबीटीवर तपासा.",
+      "benefits_en": "50% of the machine's cost for SC, ST, small and marginal and women farmers, and 40% for other farmers, up to a maximum amount fixed for each machine. Published maximum amounts differ between sources, so check the current amount on MahaDBT before buying.",
+      "benefits_mr": "अनुसूचित जाती, अनुसूचित जमाती, अल्प व अत्यल्प भूधारक आणि महिला शेतकऱ्यांना यंत्राच्या खर्चाच्या ५०% आणि इतर शेतकऱ्यांना ४०% अनुदान, प्रत्येक यंत्रासाठी ठरवलेल्या कमाल रकमेपर्यंत. कमाल रक्कम बदलत असते, म्हणून खरेदीपूर्वी महाडीबीटीवर चालू रक्कम तपासा.",
       "eligibility_en": "Farmers in Maharashtra with land in their name (7/12 and 8-A). Selection on MahaDBT; applications usually open once a year.",
       "eligibility_mr": "स्वतःच्या नावावर जमीन (७/१२ व ८-अ) असलेले महाराष्ट्रातील शेतकरी. निवड महाडीबीटीवर होते; अर्ज साधारणपणे वर्षातून एकदा सुरू होतात.",
-      "documents_mr": ["आधार कार्ड", "७/१२ उतारा व ८-अ", "जातीचा दाखला (अनुसूचित जाती/जमातीसाठी)", "यंत्राचे कोटेशन", "बँक खाते तपशील"],
+      "documents_mr": [
+        "आधार कार्ड",
+        "७/१२ उतारा व ८-अ",
+        "जातीचा दाखला (अनुसूचित जाती/जमातीसाठी)",
+        "यंत्राचे कोटेशन",
+        "बँक खाते तपशील"
+      ],
       "how_to_apply_mr": "mahadbt.maharashtra.gov.in/Farmer वर नोंदणी करून 'कृषी यांत्रिकीकरण' घटकासाठी अर्ज करा.",
       "apply_url": "https://mahadbt.maharashtra.gov.in/Farmer",
       "rules": {
         "requires_land": true
       },
       "sources": [
-        {"title": "Himachal Agriculture Dept: SMAM pattern 50% / 40%", "url": "https://agriculture.hp.gov.in/?p=6805"},
-        {"title": "Tractor subsidy table, Maharashtra 2025-26 (secondary)", "url": "https://www.tractorforeveryone.com/knowledge-center/maharashtra-tractor-subsidy-guide-2025-26-full-scheme-overview"}
+        {
+          "title": "PIB: Sub-Mission on Agricultural Mechanization (Jul 2026)",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jul/doc202679916301.pdf"
+        },
+        {
+          "title": "MahaDBT farmer portal",
+          "url": "https://mahadbt.maharashtra.gov.in/Farmer"
+        }
       ],
-      "verified_on": "2026-12-28",
-      "review_status": "needs_marathi_review; benefit ceilings from a secondary source, confirm on MahaDBT"
+      "verified_on": "2026-12-31",
+      "review_status": "needs_marathi_review; maximum amounts left out because sources disagree"
     },
     {
       "id": "gopinath_munde_accident",
@@ -252,26 +423,59 @@
       "name_en": "Gopinath Munde Shetkari Apghat Suraksha Sanugrah Anudan Yojana (farmer accident relief)",
       "name_mr": "गोपीनाथ मुंडे शेतकरी अपघात सुरक्षा सानुग्रह अनुदान योजना",
       "department": "Agriculture Department, Government of Maharashtra",
-      "keywords_mr": ["अपघात", "अपघाती मृत्यू", "अपंगत्व", "विमा", "सर्पदंश", "वीज पडणे", "विहिरीत पडणे", "२ लाख रुपये", "वारसाला मदत"],
+      "keywords_mr": [
+        "अपघात",
+        "अपघाती मृत्यू",
+        "अपंगत्व",
+        "विमा",
+        "सर्पदंश",
+        "वीज पडणे",
+        "विहिरीत पडणे",
+        "२ लाख रुपये",
+        "वारसाला मदत"
+      ],
       "summary_en": "Relief of up to Rs 2 lakh to a farmer family when a covered member dies or is permanently disabled in an accident.",
       "summary_mr": "अपघातात शेतकरी कुटुंबातील सदस्याचा मृत्यू किंवा कायम अपंगत्व आल्यास कुटुंबाला २ लाख रुपयांपर्यंत सानुग्रह अनुदान.",
       "benefits_en": "Rs 2 lakh for accidental death, or loss of two limbs or two eyes, or one limb and one eye. Rs 1 lakh for permanent loss of one limb or one eye. No premium; paid by DBT. Natural death is not covered.",
       "benefits_mr": "अपघाती मृत्यू, दोन अवयव किंवा दोन डोळे, किंवा एक अवयव व एक डोळा गमावल्यास २ लाख रुपये. एक अवयव किंवा एक डोळा कायमचा गमावल्यास १ लाख रुपये. कोणताही हप्ता नाही; रक्कम थेट खात्यात. नैसर्गिक मृत्यू समाविष्ट नाही.",
-      "eligibility_en": "Members of a farmer family in Maharashtra aged 10 to 75 years, as evidenced by the 7/12 land record. In 2026 the state widened cover to more family members and to landless agricultural labourers, for whom a 7/12 extract is not mandatory.",
-      "eligibility_mr": "महाराष्ट्रातील शेतकरी कुटुंबातील १० ते ७५ वर्षे वयोगटातील सदस्य (७/१२ नोंदीनुसार). २०२६ मध्ये राज्याने अधिक कुटुंब सदस्य आणि भूमिहीन शेतमजुरांनाही संरक्षण दिले; त्यांच्यासाठी ७/१२ उतारा बंधनकारक नाही.",
-      "documents_mr": ["७/१२ उतारा", "मृत्यू प्रमाणपत्र (मृत्यू झाल्यास)", "प्रथम खबरी अहवाल (FIR) / पंचनामा", "वयाचा दाखला", "वारसाचे आधार कार्ड व बँक खाते"],
-      "how_to_apply_mr": "अपघातानंतर महाडीबीटी पोर्टलवर ऑनलाइन दावा करा किंवा तालुका कृषी अधिकारी कार्यालयाशी संपर्क साधा.",
+      "eligibility_en": "Members of a farmer family in Maharashtra, as evidenced by the 7/12 land record. The published age range is 10 to 75 years; reports on the expanded 2026 cover give 18 to 75, so confirm cover for anyone under 18. Natural death is not covered. In 2026 the state widened cover to more family members and landless agricultural labourers.",
+      "eligibility_mr": "महाराष्ट्रातील शेतकरी कुटुंबातील सदस्य (७/१२ नोंदीनुसार). प्रसिद्ध वयोगट १० ते ७५ वर्षे आहे; २०२६ च्या विस्तारित योजनेच्या बातम्यांमध्ये १८ ते ७५ वर्षे दिले आहे, म्हणून १८ वर्षांखालील व्यक्तीसाठी कार्यालयात खात्री करा. नैसर्गिक मृत्यू समाविष्ट नाही. २०२६ मध्ये राज्याने अधिक कुटुंब सदस्य आणि भूमिहीन शेतमजुरांनाही संरक्षण दिले.",
+      "documents_mr": [
+        "७/१२ उतारा",
+        "मृत्यू प्रमाणपत्र (मृत्यू झाल्यास)",
+        "प्रथम खबरी अहवाल (FIR) / पंचनामा",
+        "वयाचा दाखला",
+        "वारसाचे आधार कार्ड व बँक खाते"
+      ],
+      "how_to_apply_mr": "महत्त्वाचे: अपघातानंतर ३० दिवसांच्या आत दावा करा. महाडीबीटी पोर्टलवर ऑनलाइन दावा करा किंवा तालुका कृषी अधिकारी कार्यालयाशी लगेच संपर्क साधा.",
       "apply_url": "https://mahadbt.maharashtra.gov.in/Farmer",
       "rules": {
         "requires_land": false,
         "age_min": 10,
-        "age_max": 75
+        "age_max": 75,
+        "confirm": [
+          {
+            "field": "age",
+            "below": 18,
+            "note_mr": "१८ वर्षांखालील व्यक्तीच्या संरक्षणाबाबत स्रोतांमध्ये फरक आहे; तालुका कृषी अधिकारी कार्यालयात खात्री करा"
+          }
+        ]
       },
       "sources": [
-        {"title": "Public Services Map: Gopinath Munde scheme", "url": "https://www.publicservicesmap.in/schemes/gopinath-munde-shetkari-apghat-suraksha-sanugrah-audhan-yojana?lang=en"},
-        {"title": "Free Press Journal: expanded cover till 2031 (Aug 2026)", "url": "https://www.freepressjournal.in/mumbai/expanded-gopinath-munde-scheme-to-cover-nearly-6-crore-citizens-mos-for-agriculture-ashish-jaiswal"}
+        {
+          "title": "Free Press Journal: claims online on MahaDBT (Dec 2025)",
+          "url": "https://www.freepressjournal.in/mumbai/maharashtra-makes-munde-accident-assistance-scheme-fully-digital-for-farmers"
+        },
+        {
+          "title": "Public Services Map: Gopinath Munde scheme",
+          "url": "https://www.publicservicesmap.in/schemes/gopinath-munde-shetkari-apghat-suraksha-sanugrah-audhan-yojana?lang=en"
+        },
+        {
+          "title": "Free Press Journal: expanded cover till 2031 (Aug 2026)",
+          "url": "https://www.freepressjournal.in/mumbai/expanded-gopinath-munde-scheme-to-cover-nearly-6-crore-citizens-mos-for-agriculture-ashish-jaiswal"
+        }
       ],
-      "verified_on": "2026-12-28",
+      "verified_on": "2026-12-31",
       "review_status": "needs_marathi_review"
     },
     {
@@ -280,14 +484,28 @@
       "name_en": "Magel Tyala Saur Krushi Pump Yojana (solar pump on demand)",
       "name_mr": "मागेल त्याला सौर कृषी पंप योजना",
       "department": "Maharashtra State Electricity Distribution Co. Ltd. (MSEDCL / Mahavitaran)",
-      "keywords_mr": ["सौर पंप", "सोलर पंप", "कृषी पंप", "वीज नाही", "दिवसा वीज", "महावितरण", "विहिरीसाठी पंप", "बोअरवेल पंप"],
+      "keywords_mr": [
+        "सौर पंप",
+        "सोलर पंप",
+        "कृषी पंप",
+        "वीज नाही",
+        "दिवसा वीज",
+        "महावितरण",
+        "विहिरीसाठी पंप",
+        "बोअरवेल पंप"
+      ],
       "summary_en": "Off-grid solar agricultural pumps for farmers with a water source, at 10% of the cost (5% for SC/ST).",
       "summary_mr": "पाण्याचा स्रोत असलेल्या शेतकऱ्यांना खर्चाच्या फक्त १०% (अनुसूचित जाती/जमातीसाठी ५%) रकमेत सौर कृषी पंप.",
       "benefits_en": "A solar pump sized to the land: up to 3 HP for up to 2.5 acres, 5 HP for 2.51 to 5 acres, and 7.5 HP for more than 5 acres. The farmer pays 10% of the pump cost (5% for SC and ST farmers); the Central and State Governments pay the rest. No electricity bill.",
       "benefits_mr": "जमिनीनुसार सौर पंप: २.५ एकरपर्यंत ३ HP, २.५१ ते ५ एकरसाठी ५ HP, आणि ५ एकरपेक्षा जास्त जमिनीसाठी ७.५ HP. शेतकरी पंपाच्या किमतीच्या १०% (अनुसूचित जाती व जमातीसाठी ५%) भरतो; उर्वरित रक्कम केंद्र व राज्य सरकार भरते. वीज बिल नाही.",
       "eligibility_en": "Farmers in Maharashtra with agricultural land and an assured water source such as a well, borewell, river or farm pond, who have not already received a pump under Atal Saur Krushi Pump Yojana or Mukhyamantri Saur Krushi Pump Yojana.",
       "eligibility_mr": "शेतजमीन आणि विहीर, बोअरवेल, नदी किंवा शेततळे असा पाण्याचा खात्रीशीर स्रोत असलेले महाराष्ट्रातील शेतकरी, ज्यांनी अटल सौर कृषी पंप किंवा मुख्यमंत्री सौर कृषी पंप योजनेचा लाभ आधी घेतलेला नाही.",
-      "documents_mr": ["७/१२ उतारा (पाण्याच्या स्रोताची नोंद)", "आधार कार्ड", "जातीचा दाखला (अनुसूचित जाती/जमातीसाठी)", "सहहिस्सेदारांचे ना-हरकत पत्र (लागू असल्यास)"],
+      "documents_mr": [
+        "७/१२ उतारा (पाण्याच्या स्रोताची नोंद)",
+        "आधार कार्ड",
+        "जातीचा दाखला (अनुसूचित जाती/जमातीसाठी)",
+        "सहहिस्सेदारांचे ना-हरकत पत्र (लागू असल्यास)"
+      ],
       "how_to_apply_mr": "महावितरणच्या सौर पंप पोर्टलवर (mahadiscom.in) 'लाभार्थी सुविधा' मधून अर्ज करा; मंजुरीनंतर लाभार्थी हिस्सा भरा.",
       "apply_url": "https://www.mahadiscom.in/solar_MTSKPY/scheme_info.php",
       "rules": {
@@ -295,8 +513,14 @@
         "requires_water_source": true
       },
       "sources": [
-        {"title": "MSEDCL: Magel Tyala Saur Krushi Pump scheme info", "url": "https://www.mahadiscom.in/solar_MTSKPY/scheme_info.php"},
-        {"title": "MSEDCL: Magel Tyala FAQ", "url": "https://www.mahadiscom.in/solar_MTSKPY/faq.php"}
+        {
+          "title": "MSEDCL: Magel Tyala Saur Krushi Pump scheme info",
+          "url": "https://www.mahadiscom.in/solar_MTSKPY/scheme_info.php"
+        },
+        {
+          "title": "MSEDCL: Magel Tyala FAQ",
+          "url": "https://www.mahadiscom.in/solar_MTSKPY/faq.php"
+        }
       ],
       "verified_on": "2026-12-28",
       "review_status": "needs_marathi_review"
@@ -307,14 +531,23 @@
       "name_en": "Mukhyamantri Baliraja Mofat Vij Yojana (free electricity for farm pumps)",
       "name_mr": "मुख्यमंत्री बळीराजा मोफत वीज योजना",
       "department": "Energy Department, Government of Maharashtra / MSEDCL",
-      "keywords_mr": ["मोफत वीज", "वीज बिल माफ", "कृषी पंप वीज", "बळीराजा", "७.५ एचपी", "शून्य बिल"],
+      "keywords_mr": [
+        "मोफत वीज",
+        "वीज बिल माफ",
+        "कृषी पंप वीज",
+        "बळीराजा",
+        "७.५ एचपी",
+        "शून्य बिल"
+      ],
       "summary_en": "Free electricity for agricultural pumps of up to 7.5 HP, from April 2024 to March 2029.",
       "summary_mr": "७.५ HP पर्यंतच्या कृषी पंपांना एप्रिल २०२४ ते मार्च २०२९ या काळात मोफत वीज.",
       "benefits_en": "A zero electricity bill for agricultural pump connections of up to 7.5 HP. In 2026 the state also announced a waiver of past electricity arrears for these pumps.",
       "benefits_mr": "७.५ HP पर्यंतच्या कृषी पंप जोडणीसाठी शून्य वीज बिल. २०२६ मध्ये राज्याने या पंपांची थकीत वीज बिलेही माफ करण्याची घोषणा केली.",
       "eligibility_en": "Farmers in Maharashtra with an MSEDCL agricultural pump connection of up to 7.5 HP. Pumps above 7.5 HP are not covered.",
       "eligibility_mr": "महावितरणची ७.५ HP पर्यंतची कृषी पंप वीज जोडणी असलेले महाराष्ट्रातील शेतकरी. ७.५ HP पेक्षा मोठे पंप समाविष्ट नाहीत.",
-      "documents_mr": ["महावितरण ग्राहक क्रमांक"],
+      "documents_mr": [
+        "महावितरण ग्राहक क्रमांक"
+      ],
       "how_to_apply_mr": "वेगळा अर्ज लागत नाही; पात्र जोडण्यांना आपोआप लाभ मिळतो. शंका असल्यास महावितरण कार्यालय किंवा १९१२ वर संपर्क साधा.",
       "apply_url": "https://www.mahadiscom.in/",
       "rules": {
@@ -322,10 +555,20 @@
         "max_pump_hp": 7.5
       },
       "sources": [
-        {"title": "CSIS India States: Baliraja scheme order 2024", "url": "https://indianstates.csis.org/articles/2024-08-14-maharashtra-issues-an-order-for-the-implementation-of-the-chief-minister-baliraja-free-electricity-scheme-2024/maharashtra-issues-an-order-for-the-implementation-of-the-chief-minister-baliraja-free-electricity-scheme-2024/"},
-        {"title": "The Week: arrears waiver (Jul 2026)", "url": "https://www.theweek.in/news/india/2026/07/16/maharashtra-farmer-electricity-bill-waiver.html"}
+        {
+          "title": "Government resolution: free electricity scheme 2024 (MSEDCL)",
+          "url": "https://mahadiscom.in/solar_MTSKPY/media/Magel%20tyala%20saur%20Pump%20GR%20GoM.pdf"
+        },
+        {
+          "title": "CSIS India States: Baliraja scheme order 2024",
+          "url": "https://indianstates.csis.org/articles/2024-08-14-maharashtra-issues-an-order-for-the-implementation-of-the-chief-minister-baliraja-free-electricity-scheme-2024/maharashtra-issues-an-order-for-the-implementation-of-the-chief-minister-baliraja-free-electricity-scheme-2024/"
+        },
+        {
+          "title": "The Week: arrears waiver (Jul 2026)",
+          "url": "https://www.theweek.in/news/india/2026/07/16/maharashtra-farmer-electricity-bill-waiver.html"
+        }
       ],
-      "verified_on": "2026-12-28",
+      "verified_on": "2026-12-31",
       "review_status": "needs_marathi_review"
     },
     {
@@ -334,26 +577,43 @@
       "name_en": "Chief Minister Sustainable Agriculture Irrigation Scheme: Magel Tyala Shettale (individual farm pond)",
       "name_mr": "मुख्यमंत्री शाश्वत कृषी सिंचन योजना: मागेल त्याला शेततळे",
       "department": "Agriculture Department, Government of Maharashtra",
-      "keywords_mr": ["शेततळे", "तळे", "पाणी साठवण", "पावसाचे पाणी", "संरक्षित सिंचन", "शेततळे अनुदान"],
+      "keywords_mr": [
+        "शेततळे",
+        "तळे",
+        "पाणी साठवण",
+        "पावसाचे पाणी",
+        "संरक्षित सिंचन",
+        "शेततळे अनुदान"
+      ],
       "summary_en": "Subsidy of Rs 14,433 to Rs 75,000 to dig an individual farm pond, depending on its size.",
       "summary_mr": "वैयक्तिक शेततळे खोदण्यासाठी त्याच्या आकारानुसार १४,४३३ ते ७५,००० रुपये अनुदान.",
       "benefits_en": "Subsidy from Rs 14,433 to Rs 75,000 depending on the size and type of the farm pond (with or without inlet and outlet), paid to the Aadhaar-linked bank account after the pond is built and inspected.",
       "benefits_mr": "शेततळ्याच्या आकार व प्रकारानुसार (इनलेट-आउटलेटसह किंवा विना) १४,४३३ ते ७५,००० रुपये अनुदान; शेततळे पूर्ण होऊन तपासणी झाल्यावर आधार जोडलेल्या खात्यात जमा.",
-      "eligibility_en": "Farmers holding at least 0.40 hectares of land, or at least 0.20 hectares in the Konkan region, whose land is technically suitable for a farm pond.",
-      "eligibility_mr": "किमान ०.४० हेक्टर जमीन (कोकण विभागात किमान ०.२० हेक्टर) असलेले आणि ज्यांची जमीन शेततळ्यासाठी तांत्रिकदृष्ट्या योग्य आहे असे शेतकरी.",
-      "documents_mr": ["७/१२ उतारा व ८-अ", "आधार कार्ड", "आधार जोडलेले बँक खाते"],
-      "how_to_apply_mr": "mahadbt.maharashtra.gov.in वर 'मुख्यमंत्री शाश्वत कृषी सिंचन योजना' निवडून शेततळ्याचा प्रकार व आकार निवडा.",
+      "eligibility_en": "Farmers holding at least 0.40 hectares of land, or at least 0.20 hectares in the Konkan region, whose land is technically suitable for a farm pond. Not available if a farm pond subsidy was already taken under any government scheme.",
+      "eligibility_mr": "किमान ०.४० हेक्टर जमीन (कोकण विभागात किमान ०.२० हेक्टर) असलेले आणि ज्यांची जमीन शेततळ्यासाठी तांत्रिकदृष्ट्या योग्य आहे असे शेतकरी. यापूर्वी कोणत्याही सरकारी योजनेतून शेततळ्यासाठी अनुदान घेतले असल्यास लाभ मिळत नाही.",
+      "documents_mr": [
+        "७/१२ उतारा व ८-अ",
+        "आधार कार्ड",
+        "आधार जोडलेले बँक खाते"
+      ],
+      "how_to_apply_mr": "mahadbt.maharashtra.gov.in वर 'मुख्यमंत्री शाश्वत कृषी सिंचन योजना' निवडून शेततळ्याचा प्रकार व आकार निवडा. महत्त्वाचे: पूर्वसंमती पत्र मिळाल्यानंतरच खोदकाम सुरू करा.",
       "apply_url": "https://mahadbt.maharashtra.gov.in/Farmer",
       "rules": {
         "requires_land": true,
-        "land_ha_min": 0.40,
-        "land_ha_min_konkan": 0.20
+        "land_ha_min": 0.4,
+        "land_ha_min_konkan": 0.2
       },
       "sources": [
-        {"title": "myScheme: Magel Tyala Shettale", "url": "https://www.myscheme.gov.in/schemes/chief-minister-sustainable-agriculture-irrigation-scheme"},
-        {"title": "Public Services Map: Magel Tyala Shettale", "url": "https://www.publicservicesmap.in/schemes/chief-minister-sustainable-agriculture-irrigation-scheme-magel-tyala-she--chief-minister-sustainable-agriculture-irrigation-scheme?lang=en"}
+        {
+          "title": "myScheme: Magel Tyala Shettale",
+          "url": "https://www.myscheme.gov.in/schemes/chief-minister-sustainable-agriculture-irrigation-scheme"
+        },
+        {
+          "title": "Public Services Map: Magel Tyala Shettale",
+          "url": "https://www.publicservicesmap.in/schemes/chief-minister-sustainable-agriculture-irrigation-scheme-magel-tyala-she--chief-minister-sustainable-agriculture-irrigation-scheme?lang=en"
+        }
       ],
-      "verified_on": "2026-12-28",
+      "verified_on": "2026-12-31",
       "review_status": "needs_marathi_review"
     },
     {
@@ -362,27 +622,62 @@
       "name_en": "Dr. Babasaheb Ambedkar Krushi Swavalamban Yojana (for SC and Neo-Buddhist farmers)",
       "name_mr": "डॉ. बाबासाहेब आंबेडकर कृषी स्वावलंबन योजना",
       "department": "Agriculture Department, Government of Maharashtra (implemented through Zilla Parishads)",
-      "keywords_mr": ["नवीन विहीर", "विहीर अनुदान", "जुनी विहीर दुरुस्ती", "अनुसूचित जाती", "नवबौद्ध", "बोअरिंग", "पंप संच", "शेततळे अस्तरीकरण"],
+      "keywords_mr": [
+        "नवीन विहीर",
+        "विहीर अनुदान",
+        "जुनी विहीर दुरुस्ती",
+        "अनुसूचित जाती",
+        "नवबौद्ध",
+        "बोअरिंग",
+        "पंप संच",
+        "शेततळे अस्तरीकरण"
+      ],
       "summary_en": "Grants to Scheduled Caste and Neo-Buddhist farmers for a new well, well repair, pumps, farm-pond lining and other irrigation items.",
       "summary_mr": "अनुसूचित जाती व नवबौद्ध शेतकऱ्यांना नवीन विहीर, विहीर दुरुस्ती, पंप संच, शेततळे अस्तरीकरण इत्यादी सिंचन घटकांसाठी अनुदान.",
       "benefits_en": "For 2024-25 the approved ceilings included Rs 4,00,000 for a new well, Rs 1,00,000 for repair of an old well, Rs 40,000 for in-well boring, up to Rs 2,00,000 for plastic lining of a farm pond, Rs 50,000 for farm implements and Rs 5,000 for a kitchen garden, plus top-up support for drip and sprinkler irrigation.",
       "benefits_mr": "२०२४-२५ साठी मंजूर कमाल मर्यादा: नवीन विहिरीसाठी ४,००,००० रुपये, जुनी विहीर दुरुस्तीसाठी १,००,००० रुपये, विहिरीत बोअरिंगसाठी ४०,००० रुपये, शेततळे प्लास्टिक अस्तरीकरणासाठी २,००,००० रुपयांपर्यंत, शेती औजारांसाठी ५०,००० रुपये आणि परसबागेसाठी ५,००० रुपये; तसेच ठिबक व तुषार सिंचनासाठी पूरक अनुदान.",
       "eligibility_en": "Scheduled Caste and Neo-Buddhist farmers with a caste certificate and land in their name: at least 0.40 hectares for a new well and at least 0.20 hectares for other components, up to a maximum of 6 hectares (the maximum does not apply to farmers below the poverty line). For 2024-25 the earlier income limit of Rs 1,50,000 was removed. An Aadhaar-linked bank account is required.",
       "eligibility_mr": "जातीचा दाखला आणि स्वतःच्या नावावर जमीन असलेले अनुसूचित जाती व नवबौद्ध शेतकरी: नवीन विहिरीसाठी किमान ०.४० हेक्टर व इतर घटकांसाठी किमान ०.२० हेक्टर, कमाल ६ हेक्टर (दारिद्र्यरेषेखालील शेतकऱ्यांना कमाल मर्यादा लागू नाही). २०२४-२५ पासून १,५०,००० रुपयांची उत्पन्न मर्यादा काढून टाकली आहे. आधार जोडलेले बँक खाते आवश्यक.",
-      "documents_mr": ["जातीचा दाखला", "७/१२ उतारा व ८-अ", "आधार कार्ड", "आधार जोडलेले बँक खाते", "ग्रामसभेचा ठराव (आवश्यक असल्यास)"],
+      "documents_mr": [
+        "जातीचा दाखला",
+        "७/१२ उतारा व ८-अ",
+        "आधार कार्ड",
+        "आधार जोडलेले बँक खाते",
+        "ग्रामसभेचा ठराव (आवश्यक असल्यास)"
+      ],
       "how_to_apply_mr": "mahadbt.maharashtra.gov.in/Farmer वर अर्ज करा किंवा पंचायत समितीच्या कृषी अधिकाऱ्यांशी संपर्क साधा.",
       "apply_url": "https://mahadbt.maharashtra.gov.in/Farmer",
       "rules": {
         "requires_land": true,
-        "categories": ["sc", "neo_buddhist"],
-        "land_ha_min": 0.20,
-        "land_ha_max": 6.0
+        "categories": [
+          "sc",
+          "neo_buddhist"
+        ],
+        "land_ha_min": 0.2,
+        "confirm": [
+          {
+            "field": "land_ha",
+            "below": 0.4,
+            "note_mr": "नवीन विहिरीसाठी किमान ०.४० हेक्टर जमीन लागते; कमी जमीन असल्यास शेजारील पात्र शेतकऱ्यांसोबत एकत्र अर्ज करता येतो का ते पंचायत समितीत विचारा"
+          },
+          {
+            "field": "land_ha",
+            "above": 6.0,
+            "note_mr": "६ हेक्टरपेक्षा जास्त जमीन असल्यास फक्त दारिद्र्यरेषेखालील शेतकरी पात्र आहेत; दाखल्यासह खात्री करा"
+          }
+        ]
       },
       "sources": [
-        {"title": "ZP Satara: Dr. Babasaheb Ambedkar scheme 2024-25", "url": "https://www.zpsatara.gov.in/?p=7345"},
-        {"title": "Chandrapur district: scheme details", "url": "https://chanda.nic.in/?p=33242"}
+        {
+          "title": "ZP Satara: Dr. Babasaheb Ambedkar scheme 2024-25",
+          "url": "https://www.zpsatara.gov.in/?p=7345"
+        },
+        {
+          "title": "Chandrapur district: scheme details",
+          "url": "https://chanda.nic.in/?p=33242"
+        }
       ],
-      "verified_on": "2026-12-28",
+      "verified_on": "2026-12-31",
       "review_status": "needs_marathi_review; ceilings are for 2024-25, confirm the current year"
     },
     {
@@ -391,26 +686,51 @@
       "name_en": "Birsa Munda Krishi Kranti Yojana (for Scheduled Tribe farmers)",
       "name_mr": "बिरसा मुंडा कृषी क्रांती योजना",
       "department": "Agriculture Department, Government of Maharashtra (implemented through Zilla Parishads)",
-      "keywords_mr": ["आदिवासी शेतकरी", "अनुसूचित जमाती", "नवीन विहीर", "विहीर दुरुस्ती", "बोअरिंग", "शेततळे अस्तरीकरण", "पंप संच"],
+      "keywords_mr": [
+        "आदिवासी शेतकरी",
+        "अनुसूचित जमाती",
+        "नवीन विहीर",
+        "विहीर दुरुस्ती",
+        "बोअरिंग",
+        "शेततळे अस्तरीकरण",
+        "पंप संच"
+      ],
       "summary_en": "Grants to Scheduled Tribe farmers for a new well, well repair, farm-pond lining, boring, pumps and other irrigation items.",
       "summary_mr": "अनुसूचित जमातीच्या (आदिवासी) शेतकऱ्यांना नवीन विहीर, विहीर दुरुस्ती, शेततळे अस्तरीकरण, बोअरिंग, पंप संच इत्यादींसाठी अनुदान.",
       "benefits_en": "For 2024-25 the approved ceilings included Rs 4,00,000 for a new irrigation well, Rs 1,00,000 for repair of an old well, Rs 40,000 for in-well boring, up to Rs 2,00,000 for plastic lining of a farm pond, Rs 50,000 for farm implements and Rs 5,000 for a kitchen garden.",
       "benefits_mr": "२०२४-२५ साठी मंजूर कमाल मर्यादा: नवीन सिंचन विहिरीसाठी ४,००,००० रुपये, जुनी विहीर दुरुस्तीसाठी १,००,००० रुपये, विहिरीत बोअरिंगसाठी ४०,००० रुपये, शेततळे प्लास्टिक अस्तरीकरणासाठी २,००,००० रुपयांपर्यंत, शेती औजारांसाठी ५०,००० रुपये आणि परसबागेसाठी ५,००० रुपये.",
       "eligibility_en": "Scheduled Tribe farmers with a caste certificate and land in their name: at least 0.40 hectares for a new well (two or more tribal farmers with smaller adjoining holdings may apply together) and at least 0.20 hectares for other components, up to a maximum of 6 hectares. For 2024-25 the income limit of Rs 1,50,000 was waived; farmers below the poverty line get priority.",
       "eligibility_mr": "जातीचा दाखला आणि स्वतःच्या नावावर जमीन असलेले अनुसूचित जमातीचे शेतकरी: नवीन विहिरीसाठी किमान ०.४० हेक्टर (कमी जमीन असलेले दोन किंवा अधिक आदिवासी शेतकरी एकत्र अर्ज करू शकतात) व इतर घटकांसाठी किमान ०.२० हेक्टर, कमाल ६ हेक्टर. २०२४-२५ साठी १,५०,००० रुपयांची उत्पन्न मर्यादा माफ आहे; दारिद्र्यरेषेखालील शेतकऱ्यांना प्राधान्य.",
-      "documents_mr": ["जातीचा दाखला (अनुसूचित जमाती)", "७/१२ उतारा व ८-अ", "आधार कार्ड", "आधार जोडलेले बँक खाते"],
+      "documents_mr": [
+        "जातीचा दाखला (अनुसूचित जमाती)",
+        "७/१२ उतारा व ८-अ",
+        "आधार कार्ड",
+        "आधार जोडलेले बँक खाते"
+      ],
       "how_to_apply_mr": "mahadbt.maharashtra.gov.in/Farmer वर अर्ज करा किंवा पंचायत समितीच्या कृषी अधिकाऱ्यांशी संपर्क साधा.",
       "apply_url": "https://mahadbt.maharashtra.gov.in/Farmer",
       "rules": {
         "requires_land": true,
-        "categories": ["st"],
-        "land_ha_min": 0.20,
-        "land_ha_max": 6.0
+        "categories": [
+          "st"
+        ],
+        "land_ha_min": 0.2,
+        "land_ha_max": 6.0,
+        "confirm": [
+          {
+            "field": "land_ha",
+            "below": 0.4,
+            "note_mr": "नवीन विहिरीसाठी किमान ०.४० हेक्टर जमीन लागते; कमी जमीन असल्यास शेजारील पात्र शेतकऱ्यांसोबत एकत्र अर्ज करता येतो का ते पंचायत समितीत विचारा"
+          }
+        ]
       },
       "sources": [
-        {"title": "ZP Satara: Birsa Munda scheme 2024-25", "url": "https://www.zpsatara.gov.in/?p=7367"}
+        {
+          "title": "ZP Satara: Birsa Munda scheme 2024-25",
+          "url": "https://www.zpsatara.gov.in/?p=7367"
+        }
       ],
-      "verified_on": "2026-12-28",
+      "verified_on": "2026-12-31",
       "review_status": "needs_marathi_review; ceilings are for 2024-25, confirm the current year"
     },
     {
@@ -419,26 +739,45 @@
       "name_en": "Bhausaheb Fundkar Falbag Lagvad Yojana (fruit orchard plantation)",
       "name_mr": "भाऊसाहेब फुंडकर फळबाग लागवड योजना",
       "department": "Commissionerate of Agriculture, Maharashtra",
-      "keywords_mr": ["फळबाग", "आंबा लागवड", "डाळिंब", "पेरू", "संत्रा", "काजू", "फळझाडे", "बाग लागवड"],
+      "keywords_mr": [
+        "फळबाग",
+        "आंबा लागवड",
+        "डाळिंब",
+        "पेरू",
+        "संत्रा",
+        "काजू",
+        "फळझाडे",
+        "बाग लागवड"
+      ],
       "summary_en": "Subsidy over three years for planting perennial fruit crops such as mango, cashew, pomegranate and guava.",
       "summary_mr": "आंबा, काजू, डाळिंब, पेरू अशा बहुवार्षिक फळपिकांच्या लागवडीसाठी तीन वर्षांत अनुदान.",
       "benefits_en": "Subsidy for pit digging, planting, fertilisers, crop protection and gap filling, paid over three years in the ratio 50:30:20 to the Aadhaar-linked bank account. The amount depends on the crop and spacing (for example about Rs 67,005 per hectare for mango at 10 x 10 m).",
       "benefits_mr": "खड्डे खोदणे, लागवड, खते, पीक संरक्षण आणि नांग्या भरणे यासाठी अनुदान, तीन वर्षांत ५०:३०:२० प्रमाणात आधार जोडलेल्या खात्यात. रक्कम पीक व लागवड अंतरानुसार बदलते (उदा. आंब्यासाठी १० x १० मीटर अंतरावर हेक्टरी सुमारे ६७,००५ रुपये).",
       "eligibility_en": "Resident farmers of Maharashtra with a 7/12 and 8-A extract. Planting area: 0.20 to 6 hectares, or 0.10 to 10 hectares in the Konkan division. Institutional beneficiaries are not eligible.",
       "eligibility_mr": "७/१२ व ८-अ उतारा असलेले महाराष्ट्रातील रहिवासी शेतकरी. लागवड क्षेत्र: ०.२० ते ६ हेक्टर, कोकण विभागात ०.१० ते १० हेक्टर. संस्थात्मक लाभार्थी अपात्र.",
-      "documents_mr": ["७/१२ उतारा व ८-अ", "आधार कार्ड", "आधार जोडलेले बँक खाते"],
+      "documents_mr": [
+        "७/१२ उतारा व ८-अ",
+        "आधार कार्ड",
+        "आधार जोडलेले बँक खाते"
+      ],
       "how_to_apply_mr": "mahadbt.maharashtra.gov.in/Farmer वर अर्ज करा (अर्ज शुल्क २३.६० रुपये).",
       "apply_url": "https://mahadbt.maharashtra.gov.in/Farmer",
       "rules": {
         "requires_land": true,
-        "land_ha_min": 0.20,
+        "land_ha_min": 0.2,
         "land_ha_max": 6.0,
-        "land_ha_min_konkan": 0.10,
+        "land_ha_min_konkan": 0.1,
         "land_ha_max_konkan": 10.0
       },
       "sources": [
-        {"title": "myScheme: Bhausaheb Fundkar Falbag Lagvad", "url": "https://myscheme.gov.in/schemes/bhausaheb-fundkar-horticulture-plantataion-scheme"},
-        {"title": "Public Services Map: Fundkar scheme (GR link, fee)", "url": "https://www.publicservicesmap.in/schemes/bhausaheb-fundkar-horticulture-plantataion-scheme"}
+        {
+          "title": "myScheme: Bhausaheb Fundkar Falbag Lagvad",
+          "url": "https://myscheme.gov.in/schemes/bhausaheb-fundkar-horticulture-plantataion-scheme"
+        },
+        {
+          "title": "Public Services Map: Fundkar scheme (GR link, fee)",
+          "url": "https://www.publicservicesmap.in/schemes/bhausaheb-fundkar-horticulture-plantataion-scheme"
+        }
       ],
       "verified_on": "2026-12-28",
       "review_status": "needs_marathi_review; per-crop amounts from a secondary source"

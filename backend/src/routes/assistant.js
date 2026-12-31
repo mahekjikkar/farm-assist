@@ -21,7 +21,7 @@ module.exports = function assistantRoutes(config, ml) {
     const profile = { ...saved, ...(req.body.profile || {}) };
     let body;
     try {
-      body = await ml.ask(req.body.question, profile);
+      body = await ml.ask(req.body.question, profile, req.body.skipFields);
     } catch (err) {
       // Graceful degradation: the ML service holds large models and is the
       // part most likely to be slow or down. A weaker answer beats an error.

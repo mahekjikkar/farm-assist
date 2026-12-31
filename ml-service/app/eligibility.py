@@ -44,6 +44,7 @@ class EligibilityResult:
     status: Status
     reasons_mr: list[str] = field(default_factory=list)
     missing_fields: list[str] = field(default_factory=list)
+    notes_mr: list[str] = field(default_factory=list)  # what to confirm at the office
 
 
 def _fmt(value: float) -> str:
@@ -123,10 +124,17 @@ def evaluate(scheme: Scheme, profile: FarmerProfile) -> EligibilityResult:
         elif profile.pump_hp > rules.max_pump_hp:
             broken.append(f"फक्त {_fmt(rules.max_pump_hp)} HP पर्यंतच्या पंपांना लाभ मिळतो")
 
+    notes = []
+    for item in rules.confirm:
+        value = getattr(profile, item.field)
+        if value is not None and ((item.below is not None and value < item.below)
+                                  or (item.above is not None and value > item.above)):
+            notes.append(item.note_mr)
+
     if broken:
         return EligibilityResult(scheme.id, "not_eligible", reasons_mr=broken, missing_fields=missing)
-    if missing:
-        return EligibilityResult(scheme.id, "unknown", missing_fields=missing)
+    if missing or notes:
+        return EligibilityResult(scheme.id, "unknown", missing_fields=missing, notes_mr=notes)
     return EligibilityResult(scheme.id, "eligible")
 
 
@@ -140,13 +148,15 @@ FIELD_PRIORITY = ["land_ha", "category", "district", "age", "has_water_source", 
                   "income_tax_payer", "govt_employee"]
 
 
-def pick_follow_up(results: list[EligibilityResult]) -> str | None:
-    """Return the one missing field that would settle the most top results."""
+def pick_follow_up(results: list[EligibilityResult], skip: frozenset[str] = frozenset()) -> str | None:
+    """Return the one missing field that would settle the most top results,
+    leaving out fields the farmer already said they do not know."""
     counts: dict[str, int] = {}
     for result in results:
         if result.status == "unknown":
             for name in result.missing_fields:
-                counts[name] = counts.get(name, 0) + 1
+                if name not in skip:
+                    counts[name] = counts.get(name, 0) + 1
     if not counts:
         return None
     return max(counts, key=lambda name: (counts[name], -FIELD_PRIORITY.index(name)))

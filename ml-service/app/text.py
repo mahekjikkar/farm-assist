@@ -23,6 +23,21 @@ def normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+# English loanwords farmers use every day -> the word official scheme text uses.
+_LOANWORDS = {
+    "सबसिडी": "अनुदान", "subsidy": "अनुदान", "लोन": "कर्ज", "ड्रिप": "ठिबक", "स्प्रिंकलर": "तुषार",
+    "सोलर": "सौर", "इन्शुरन्स": "विमा", "विम्याचा": "विमा", "लाईट": "वीज", "लाइट": "वीज", "मोटर": "पंप",
+    "कोल्ड स्टोरेज": "शीतगृह", "मशीन": "यंत्र", "इरिगेशन": "सिंचन",
+}
+
+
+def expand_query(query: str) -> str:
+    """Add the official word next to a loanword; the farmer's words stay too."""
+    text = normalize(query)
+    extra = [official for loan, official in _LOANWORDS.items() if loan in text and official not in text]
+    return " ".join([text, *extra])
+
+
 def numbers_in(text: str) -> set[str]:
     """All numbers in a text, as canonical strings ("75,000" -> "75000", "1.50" -> "1.5")."""
     found = set()

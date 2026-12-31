@@ -1,7 +1,7 @@
 FROM python:3.11-slim
 
-# INSTALL_DENSE=false builds a small image that runs the sparse retriever only.
-ARG INSTALL_DENSE=true
+# The default image runs the sparse retriever. INSTALL_DENSE=true adds BGE-M3.
+ARG INSTALL_DENSE=false
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HF_HOME=/models
 
